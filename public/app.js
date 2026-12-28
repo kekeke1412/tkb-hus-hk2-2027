@@ -1429,6 +1429,38 @@
     document.getElementById(id).classList.add('hidden');
   }
 
+  // --- COPY CLASS CODES FOR ACTIVE MEMBER ---
+  async function copyRegisteredCodes() {
+    const me = getActiveMember();
+    const md = getMemberData();
+    const entries = Object.entries(md.selected);
+    if (entries.length === 0) {
+      showToast(`[${me.short}] Chưa đăng ký môn nào để copy!`);
+      return;
+    }
+
+    const codes = entries.map(([, cid]) => classById[cid]?.classCode).filter(Boolean);
+    const text = codes.join('\n');
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast(`Đã copy ${codes.length} mã lớp (${me.short}): ${codes.join(', ')}`);
+    } catch (_) {
+      showToast('Không thể truy cập clipboard — hãy thử lại!');
+    }
+  }
+
   // --- EXPORT .ICS FOR ACTIVE MEMBER ---
   function exportIcs() {
     const me = getActiveMember();
@@ -1543,6 +1575,7 @@
       renderAll();
     });
     document.getElementById('btnRegInfo').addEventListener('click', openInfoModal);
+    document.getElementById('btnCopyCodes').addEventListener('click', copyRegisteredCodes);
     document.getElementById('btnExportIcs').addEventListener('click', exportIcs);
     document.getElementById('btnResetAll').addEventListener('click', () => {
       const me = getActiveMember();
