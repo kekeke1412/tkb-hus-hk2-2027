@@ -11,6 +11,22 @@
   const DAY_NAMES = { 2: 'Thứ 2', 3: 'Thứ 3', 4: 'Thứ 4', 5: 'Thứ 5', 6: 'Thứ 6', 7: 'Thứ 7', 8: 'Chủ Nhật' };
   const DAYS_ORDER = [2, 3, 4, 5, 6, 7, 8];
 
+  // Distinct pastel avatar palettes for each of the 16 members of 2X18
+  const AVATAR_PALETTES = [
+    { bg: '#DBEAFE', fg: '#1D4ED8' }, { bg: '#FCE7F3', fg: '#BE185D' },
+    { bg: '#D1FAE5', fg: '#047857' }, { bg: '#FEF3C7', fg: '#B45309' },
+    { bg: '#EDE9FE', fg: '#6D28D9' }, { bg: '#CFFAFE', fg: '#0E7490' },
+    { bg: '#FFE4E6', fg: '#BE123C' }, { bg: '#E0E7FF', fg: '#4338CA' },
+    { bg: '#DCFCE7', fg: '#15803D' }, { bg: '#FFEDD5', fg: '#C2410C' },
+    { bg: '#F3E8FF', fg: '#7E22CE' }, { bg: '#CCFBF1', fg: '#0F766E' },
+    { bg: '#FEE2E2', fg: '#B91C1C' }, { bg: '#E0F2FE', fg: '#0369A1' },
+    { bg: '#FEF9C3', fg: '#A16207' }, { bg: '#ECFCCB', fg: '#4D7C0F' },
+  ];
+  function getAvatarPalette(memberId) {
+    const idx = MEMBERS.findIndex(m => m.id === memberId);
+    return AVATAR_PALETTES[(idx >= 0 ? idx : 0) % AVATAR_PALETTES.length];
+  }
+
   // Lookup maps
   const courseByCode = {};
   const classById = {};
@@ -408,37 +424,50 @@
     document.getElementById('weekViewContainer').classList.toggle('hidden', state.viewMode !== 'week');
     document.getElementById('semesterViewContainer').classList.toggle('hidden', state.viewMode !== 'semester');
     document.getElementById('dashboardViewContainer').classList.toggle('hidden', state.viewMode !== 'dashboard');
+    document.getElementById('semesterStripWrapper').classList.toggle('hidden', state.viewMode === 'dashboard');
 
-    // Member Switcher Bar (16 members)
+    // Member Switcher Bar (16 compact colorful chips in 1 clean row)
+    let filledMembers = 0;
     const memberStrip = document.getElementById('memberStrip');
     memberStrip.innerHTML = MEMBERS.map(m => {
       const cnt = Object.keys(getMemberData(m.id).selected).length;
+      if (cnt > 0) filledMembers++;
       const isActive = m.id === state.activeMemberId;
+      const pal = getAvatarPalette(m.id);
       return `
-        <button class="member-chip ${isActive ? 'active' : ''}" data-member="${m.id}" title="${escHtml(m.name)} (${cnt} môn)">
-          <span class="member-avatar">${escHtml(m.initials)}</span>
-          <span>${escHtml(m.name)}</span>
+        <button class="member-chip ${isActive ? 'active' : ''}" data-member="${m.id}" title="${escHtml(m.name)} (${cnt} môn đã đăng ký)">
+          <span class="member-avatar" style="background:${pal.bg};color:${pal.fg}">${escHtml(m.initials)}</span>
+          <span>${escHtml(m.short)}</span>
           <span class="member-count ${cnt > 0 ? 'has-data' : ''}">${cnt}</span>
         </button>
       `;
     }).join('');
+    document.getElementById('memberStripProgress').textContent = `${filledMembers}/16`;
     memberStrip.querySelectorAll('.member-chip').forEach(btn => {
       btn.addEventListener('click', () => switchMember(btn.dataset.member));
     });
 
-    // 22-week semester strip
+    // Update sidebar active profile header
+    const mePal = getAvatarPalette(me.id);
+    const avEl = document.getElementById('profileAvatar');
+    avEl.textContent = me.initials;
+    avEl.style.background = mePal.bg;
+    avEl.style.color = mePal.fg;
+    document.getElementById('profileName').textContent = me.name;
+
+    // 22-week semester strip (compact inline groups)
     const md = getMemberData();
     const groups = [
-      { cls: 'pg-study',  title: 'HK2 · 2 tuần đầu', range: '18/01–31/01', weeks: WEEKS.slice(0, 2) },
-      { cls: 'pg-tet',    title: 'Nghỉ Tết',         range: '01/02–14/02', weeks: WEEKS.slice(2, 4) },
-      { cls: 'pg-study',  title: 'HK2 · 13 tuần',    range: '15/02–16/05', weeks: WEEKS.slice(4, 17) },
-      { cls: 'pg-buffer', title: 'Dự trữ',           range: '17/05–23/05', weeks: WEEKS.slice(17, 18) },
-      { cls: 'pg-exam',   title: 'Thi KTHP · 4 tuần',range: '24/05–20/06', weeks: WEEKS.slice(18, 22) },
+      { cls: 'pg-study',  title: 'HK2 Đầu', weeks: WEEKS.slice(0, 2) },
+      { cls: 'pg-tet',    title: 'Tết',     weeks: WEEKS.slice(2, 4) },
+      { cls: 'pg-study',  title: '13 Tuần', weeks: WEEKS.slice(4, 17) },
+      { cls: 'pg-buffer', title: 'Dự trữ',  weeks: WEEKS.slice(17, 18) },
+      { cls: 'pg-exam',   title: 'Thi KTHP',weeks: WEEKS.slice(18, 22) },
     ];
     const strip = document.getElementById('semesterStrip');
     strip.innerHTML = groups.map(g => `
       <div class="phase-group ${g.cls}">
-        <div class="phase-group-title"><span>${g.title}</span><span style="opacity:.75;font-weight:500">${g.range}</span></div>
+        <div class="phase-group-title">${g.title}</div>
         <div class="phase-chips">
           ${g.weeks.map(wk => {
             const hasExam = md.exams.some(ex => ex.date >= wk.startDate && ex.date <= wk.endDate);
@@ -466,7 +495,11 @@
     document.getElementById('kpiGpaCredits').textContent = st.gpaCredits;
     document.getElementById('kpiKnbtCredits').textContent = st.knbtCredits;
     document.getElementById('kpiWeeklyHours').textContent =
-      st.totalPeriods > 0 ? `${st.totalPeriods}t (${formatHours(st.totalActualMins)})` : '0g';
+      st.totalPeriods > 0 ? `${st.totalPeriods}t` : '0g';
+    document.getElementById('profileMeta').textContent =
+      st.courseCount > 0
+        ? `${st.courseCount} môn · ${st.gpaCredits} TC GPA${st.knbtCredits ? ` + ${st.knbtCredits} KNBT` : ''} · ${formatHours(st.totalActualMins)}/tuần`
+        : 'Chưa chọn môn học nào';
   }
 
   // --- RENDER: LEFT SIDEBAR COURSES ---
@@ -848,7 +881,15 @@
       </div>
     ` : '';
 
-    body.innerHTML = `<div class="time-gutter">${gutterLabelsHtml}</div>${colsHtml}${tetOverlayHtml}`;
+    const emptyHintHtml = (w.phase === 'study' && events.length === 0) ? `
+      <div class="empty-cal-hint">
+        <div class="hint-emoji">📅</div>
+        <h4>Chưa có môn học nào cho ${escHtml(getActiveMember().name)}</h4>
+        <p>Chọn môn ở danh sách bên trái rồi bấm <strong>Đăng ký</strong>. Các lớp bị trùng giờ sẽ tự động khóa, và lịch học sẽ hiện ngay trên lưới theo giờ chuẩn HUS.</p>
+      </div>
+    ` : '';
+
+    body.innerHTML = `<div class="time-gutter">${gutterLabelsHtml}</div>${colsHtml}${tetOverlayHtml}${emptyHintHtml}`;
 
     body.querySelector('#btnOverlayAfterTet')?.addEventListener('click', () => {
       state.currentWeekIdx = 4;

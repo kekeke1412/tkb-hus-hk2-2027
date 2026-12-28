@@ -7,11 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261228-ui2" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- TOP GOOGLE CALENDAR HEADER -->
+    <!-- TOP BAR -->
     <header class="topbar">
       <div class="topbar-left">
         <button id="btnToggleSidebar" class="icon-btn" title="Ẩn/hiện danh sách môn học" aria-label="Toggle sidebar">
@@ -23,8 +23,12 @@
             <span class="brand-cal-num">27</span>
           </div>
           <div class="brand-text">
-            <div class="brand-title">HUS Calendar <span class="brand-tag brand-tag-blue">2X18 · 16 SV</span> <span class="brand-tag">Bỏ lớp TN</span></div>
-            <div class="brand-sub" id="activeMemberSubtitle">HK2 (2026–2027) · Đang xếp lịch cho: Nguyễn Hồng Anh</div>
+            <div class="brand-title">
+              HUS Calendar
+              <span class="brand-tag brand-tag-blue">2X18</span>
+              <span class="brand-tag brand-tag-soft">Bỏ TN</span>
+            </div>
+            <div class="brand-sub" id="activeMemberSubtitle">HK2 (2026–2027) · K70 KHVL</div>
           </div>
         </div>
       </div>
@@ -41,68 +45,69 @@
         </div>
         <div class="current-week-heading">
           <div id="weekTitle" class="week-title">Tuần 1 · 18/01 – 24/01/2027</div>
-          <span id="weekPhaseBadge" class="phase-badge phase-study">Học kỳ 2 · Tuần học 1/15</span>
+          <span id="weekPhaseBadge" class="phase-badge phase-study">Học kỳ 2 · Tuần 1/15</span>
         </div>
       </div>
 
       <div class="topbar-right">
         <div class="view-segmented" role="tablist" aria-label="Chế độ xem">
-          <button id="tabWeekView" class="seg-btn active" role="tab" aria-selected="true">Tuần (T2–CN)</button>
+          <button id="tabWeekView" class="seg-btn active" role="tab" aria-selected="true">Tuần</button>
           <button id="tabSemesterView" class="seg-btn" role="tab" aria-selected="false">Toàn kỳ → KTHP</button>
           <button id="tabDashboardView" class="seg-btn" role="tab" aria-selected="false">Dashboard 2X18</button>
         </div>
-        <button id="btnRegInfo" class="btn btn-ghost btn-sm" title="Xem 4 đợt đăng ký & khung giờ tiết">Lịch ĐK</button>
+        <button id="btnRegInfo" class="icon-btn-labeled" title="Xem 4 đợt đăng ký & khung giờ tiết">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Lịch ĐK</span>
+        </button>
         <button id="btnExportIcs" class="btn btn-primary btn-sm" title="Xuất file .ics nhập vào Google Calendar">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Xuất .ics
         </button>
-        <button id="btnResetAll" class="btn btn-ghost-danger btn-sm" title="Xóa toàn bộ môn đã chọn của thành viên đang xem">Đặt lại</button>
       </div>
     </header>
 
-    <!-- 2X18 MEMBER SWITCHER BAR (16 MEMBERS) -->
+    <!-- 2X18 MEMBER SWITCHER BAR (CLEAN SINGLE-ROW SCROLLABLE STRIP) -->
     <section class="member-strip" aria-label="Chọn thành viên nhóm 2X18">
-      <div class="member-strip-label">2X18 (16)</div>
-      <div class="member-strip-inner" id="memberStrip"></div>
+      <div class="member-strip-head">
+        <span class="member-strip-label">2X18</span>
+        <span class="member-strip-count" id="memberStripProgress">0/16</span>
+      </div>
+      <div class="member-strip-scroll" id="memberStrip"></div>
     </section>
 
-    <!-- 22-WEEK SEMESTER PROGRESS STRIP (18/01/2027 -> 20/06/2027) -->
-    <section class="semester-strip" aria-label="Tiến độ học kỳ 2 đến hết thi KTHP">
-      <div class="semester-strip-inner" id="semesterStrip"></div>
-    </section>
-
-    <!-- MAIN BODY: SIDEBAR + CALENDAR CANVAS -->
+    <!-- MAIN BODY: SIDEBAR + RIGHT PANEL -->
     <div class="workspace">
-      <!-- LEFT SIDEBAR: COURSE REGISTRATION PICKER -->
+      <!-- LEFT SIDEBAR: ACTIVE MEMBER + COURSE PICKER -->
       <aside id="sidebar" class="sidebar">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Môn đã ĐK</div>
-            <div class="kpi-value" id="kpiCourses">0</div>
+        <!-- ACTIVE MEMBER COMPACT PROFILE & STATS -->
+        <div class="profile-summary" id="profileSummary">
+          <div class="profile-top">
+            <div class="profile-identity">
+              <div class="profile-avatar" id="profileAvatar">BH</div>
+              <div class="profile-info">
+                <div class="profile-name" id="profileName">Phạm Bá Hưng</div>
+                <div class="profile-meta" id="profileMeta">0 môn · 0 TC GPA · 0g/tuần</div>
+              </div>
+            </div>
+            <button id="btnResetAll" class="btn-reset-mini" title="Xóa toàn bộ môn đã chọn của thành viên này">Đặt lại</button>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">TC tính GPA</div>
-            <div class="kpi-value kpi-blue" id="kpiGpaCredits">0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">TC KNBT</div>
-            <div class="kpi-value kpi-green" id="kpiKnbtCredits">0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Giờ học / tuần</div>
-            <div class="kpi-value" id="kpiWeeklyHours">0g</div>
+          <div class="kpi-strip">
+            <div class="kpi-pill"><span>Môn</span><strong id="kpiCourses">0</strong></div>
+            <div class="kpi-pill kpi-pill-blue"><span>TC GPA</span><strong id="kpiGpaCredits">0</strong></div>
+            <div class="kpi-pill kpi-pill-green"><span>KNBT</span><strong id="kpiKnbtCredits">0</strong></div>
+            <div class="kpi-pill"><span>Tuần</span><strong id="kpiWeeklyHours">0g</strong></div>
           </div>
         </div>
 
         <div class="sidebar-controls">
           <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="searchInput" type="text" placeholder="Tìm mã môn, tên môn, phòng, thứ, kỹ năng..." autocomplete="off" />
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="searchInput" type="text" placeholder="Tìm mã môn, phòng, thứ, tên bạn 2X18..." autocomplete="off" />
             <button id="btnClearSearch" class="search-clear hidden" title="Xóa tìm kiếm">×</button>
           </div>
           <div class="filter-pills" id="filterPills">
             <button class="pill active" data-filter="all">Tất cả (11)</button>
-            <button class="pill" data-filter="available">Còn lớp rảnh</button>
+            <button class="pill" data-filter="available">Còn trống</button>
             <button class="pill" data-filter="selected">Đã ĐK</button>
             <button class="pill" data-filter="major">Chuyên ngành</button>
             <button class="pill" data-filter="general">Môn chung</button>
@@ -110,7 +115,7 @@
           </div>
           <label class="toggle-row">
             <input type="checkbox" id="chkHideConflicting" />
-            <span>Chỉ hiện lớp <strong>không trùng giờ</strong> trong mỗi môn</span>
+            <span>Ẩn lớp bị trùng giờ</span>
           </label>
         </div>
 
@@ -119,6 +124,11 @@
 
       <!-- RIGHT MAIN CANVAS -->
       <main class="main-canvas">
+        <!-- COMPACT 22-WEEK SEMESTER TIMELINE BAR -->
+        <section class="semester-strip" id="semesterStripWrapper" aria-label="Tiến độ học kỳ 2 đến hết thi KTHP">
+          <div class="semester-strip-inner" id="semesterStrip"></div>
+        </section>
+
         <!-- WEEK VIEW (GOOGLE CALENDAR STYLE) -->
         <div id="weekViewContainer" class="week-view-container">
           <div id="weekContextBanner" class="week-context-banner hidden"></div>
@@ -229,7 +239,7 @@
   <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=20261228-2x18"></script>
-  <script src="./app.js?v=20261228-2x18"></script>
+  <script src="./data.js?v=20261228-ui2"></script>
+  <script src="./app.js?v=20261228-ui2"></script>
 </body>
 </html>
