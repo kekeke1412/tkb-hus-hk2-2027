@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUS Calendar · Đăng ký học phần HK2 (2026–2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP GOOGLE CALENDAR HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnToggleSidebar" class="icon-btn" title="Ẩn/hiện danh sách môn học" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand">
+          <div class="brand-cal-icon" aria-hidden="true">
+            <span class="brand-cal-top">HK2</span>
+            <span class="brand-cal-num">27</span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">HUS Calendar <span class="brand-tag">Bỏ lớp TN</span></div>
+            <div class="brand-sub">Đăng ký học phần HK2 (2026–2027) · K70 KHVL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <button id="btnJumpStart" class="btn btn-outline btn-sm" title="Về Tuần 1 HK2 (18/01/2027)">Tuần 1</button>
+        <div class="nav-arrows">
+          <button id="btnPrevWeek" class="icon-btn" title="Tuần trước" aria-label="Tuần trước">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button id="btnNextWeek" class="icon-btn" title="Tuần sau" aria-label="Tuần sau">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div class="current-week-heading">
+          <div id="weekTitle" class="week-title">Tuần 1 · 18/01 – 24/01/2027</div>
+          <span id="weekPhaseBadge" class="phase-badge phase-study">Học kỳ 2 · Tuần học 1/15</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="view-segmented" role="tablist" aria-label="Chế độ xem">
+          <button id="tabWeekView" class="seg-btn active" role="tab" aria-selected="true">Tuần (T2–CN)</button>
+          <button id="tabSemesterView" class="seg-btn" role="tab" aria-selected="false">Toàn kỳ → KTHP</button>
+        </div>
+        <button id="btnRegInfo" class="btn btn-ghost btn-sm" title="Xem 4 đợt đăng ký & khung giờ tiết">Lịch ĐK</button>
+        <button id="btnExportIcs" class="btn btn-primary btn-sm" title="Xuất file .ics nhập vào Google Calendar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Xuất .ics
+        </button>
+        <button id="btnResetAll" class="btn btn-ghost-danger btn-sm" title="Xóa toàn bộ môn đã chọn">Đặt lại</button>
+      </div>
+    </header>
+
+    <!-- 22-WEEK SEMESTER PROGRESS STRIP (18/01/2027 -> 20/06/2027) -->
+    <section class="semester-strip" aria-label="Tiến độ học kỳ 2 đến hết thi KTHP">
+      <div class="semester-strip-inner" id="semesterStrip"></div>
+    </section>
+
+    <!-- MAIN BODY: SIDEBAR + CALENDAR CANVAS -->
+    <div class="workspace">
+      <!-- LEFT SIDEBAR: COURSE REGISTRATION PICKER -->
+      <aside id="sidebar" class="sidebar">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Môn đã ĐK</div>
+            <div class="kpi-value" id="kpiCourses">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">TC tính GPA</div>
+            <div class="kpi-value kpi-blue" id="kpiGpaCredits">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">TC KNBT</div>
+            <div class="kpi-value kpi-green" id="kpiKnbtCredits">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Giờ học / tuần</div>
+            <div class="kpi-value" id="kpiWeeklyHours">0g</div>
+          </div>
+        </div>
+
+        <div class="sidebar-controls">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="searchInput" type="text" placeholder="Tìm mã môn, tên môn, phòng, thứ, kỹ năng..." autocomplete="off" />
+            <button id="btnClearSearch" class="search-clear hidden" title="Xóa tìm kiếm">×</button>
+          </div>
+          <div class="filter-pills" id="filterPills">
+            <button class="pill active" data-filter="all">Tất cả (12)</button>
+            <button class="pill" data-filter="available">Còn lớp rảnh</button>
+            <button class="pill" data-filter="selected">Đã ĐK</button>
+            <button class="pill" data-filter="major">Chuyên ngành</button>
+            <button class="pill" data-filter="general">Môn chung</button>
+            <button class="pill" data-filter="knbt">KNBT</button>
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="chkHideConflicting" />
+            <span>Chỉ hiện lớp <strong>không trùng giờ</strong> trong mỗi môn</span>
+          </label>
+        </div>
+
+        <div id="courseList" class="course-list"></div>
+      </aside>
+
+      <!-- RIGHT MAIN CANVAS -->
+      <main class="main-canvas">
+        <!-- WEEK VIEW (GOOGLE CALENDAR STYLE) -->
+        <div id="weekViewContainer" class="week-view-container">
+          <div id="weekContextBanner" class="week-context-banner hidden"></div>
+          <div class="calendar-wrapper">
+            <div class="cal-header-row" id="calHeaderRow"></div>
+            <div class="cal-scroll-area" id="calScrollArea">
+              <div class="cal-grid-body" id="calGridBody"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FULL SEMESTER ROADMAP VIEW (18/01 -> 20/06) -->
+        <div id="semesterViewContainer" class="semester-view-container hidden">
+          <div id="semesterRoadmap" class="semester-roadmap"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- EVENT DETAIL MODAL -->
+  <div id="eventModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="modalColorDot" class="modal-dot"></div>
+        <div class="modal-title-wrap">
+          <h3 id="modalTitle">Chi tiết lớp học phần</h3>
+          <div id="modalSub" class="modal-sub"></div>
+        </div>
+        <button id="btnCloseEventModal" class="icon-btn" aria-label="Đóng">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ADD KTHP EXAM MODAL -->
+  <div id="examModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-dot" style="background:#dc2626"></div>
+        <div class="modal-title-wrap">
+          <h3>Thêm lịch thi kết thúc học phần (KTHP)</h3>
+          <div class="modal-sub">Giai đoạn thi HK2: 24/05/2027 – 19/06/2027</div>
+        </div>
+        <button id="btnCloseExamModal" class="icon-btn" aria-label="Đóng">×</button>
+      </div>
+      <form id="examForm" class="modal-body form-stack">
+        <label class="field">
+          <span>Học phần thi</span>
+          <select id="examCourseSelect" required></select>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Ngày thi (24/05 – 20/06/2027)</span>
+            <input id="examDateInput" type="date" min="2027-05-24" max="2027-06-20" value="2027-05-25" required />
+          </label>
+          <label class="field">
+            <span>Phòng thi</span>
+            <input id="examRoomInput" type="text" placeholder="VD: 202-T5" value="Chưa công bố" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Giờ bắt đầu</span>
+            <input id="examStartInput" type="time" value="07:30" min="07:00" max="18:00" required />
+          </label>
+          <label class="field">
+            <span>Giờ kết thúc</span>
+            <input id="examEndInput" type="time" value="09:30" min="07:30" max="18:30" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>Hình thức / Ghi chú</span>
+          <input id="examNoteInput" type="text" placeholder="VD: Tự luận 90 phút, không dùng tài liệu" />
+        </label>
+        <div class="modal-footer no-pad-top">
+          <button type="button" id="btnCancelExam" class="btn btn-outline">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu lịch thi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- REGISTRATION & PERIOD SCHEDULE INFO MODAL -->
+  <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="modal-dot" style="background:#1a73e8"></div>
+        <div class="modal-title-wrap">
+          <h3>Lịch đăng ký học phần & Khung giờ tiết học HUS</h3>
+          <div class="modal-sub">Tổng hợp từ Email Phòng Đào tạo (22/12 & 27/12/2026) và Lịch trình đào tạo 2026–2027</div>
+        </div>
+        <button id="btnCloseInfoModal" class="icon-btn" aria-label="Đóng">×</button>
+      </div>
+      <div id="infoModalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <a href="http://daotao.vnu.edu.vn/dkmh/login.asp" target="_blank" rel="noopener" class="btn btn-primary">Mở cổng ĐKMH VNU</a>
+        <button id="btnOkInfoModal" class="btn btn-outline">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
