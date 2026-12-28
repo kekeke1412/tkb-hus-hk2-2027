@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261228-ui2" />
+  <link rel="stylesheet" href="./styles.css?v=20261228-snap1" />
 </head>
 <body>
   <div class="app-shell">
@@ -59,6 +59,10 @@
           <span class="sync-dot"></span>
           <span id="syncStatusText">Đang kết nối...</span>
         </button>
+        <button id="btnSnapshots" class="btn btn-outline btn-sm" title="Lưu & khôi phục mốc lịch của cả 16 thành viên 2X18">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Mốc lịch 2X18
+        </button>
         <button id="btnRegInfo" class="icon-btn-labeled" title="Xem 4 đợt đăng ký & khung giờ tiết">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           <span>Lịch ĐK</span>
@@ -82,15 +86,6 @@
       </div>
       <div class="member-strip-scroll" id="memberStrip"></div>
     </section>
-
-    <!-- ONE-TIME LOCAL-TO-CLOUD MIGRATION BANNER -->
-    <div id="cloudMigrationBanner" class="cloud-banner hidden">
-      <span>☁️ Phát hiện dữ liệu bạn đã nhập trên trình duyệt này chưa đẩy lên Cloud dùng chung cho cả nhóm 2X18.</span>
-      <div class="cloud-banner-actions">
-        <button id="btnPushLocalToCloud" class="btn btn-primary btn-sm">Đẩy dữ liệu máy này lên Cloud</button>
-        <button id="btnUseCloudData" class="btn btn-outline btn-sm">Bỏ qua, lấy dữ liệu từ Cloud</button>
-      </div>
-    </div>
 
     <!-- MAIN BODY: SIDEBAR + RIGHT PANEL -->
     <div class="workspace">
@@ -253,11 +248,29 @@
     </div>
   </div>
 
+  <!-- SNAPSHOT & RESTORE 2X18 MODAL -->
+  <div id="snapshotModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="modal-dot" style="background:#059669"></div>
+        <div class="modal-title-wrap">
+          <h3>Mốc lịch 2X18 · Lưu & Khôi phục toàn nhóm</h3>
+          <div class="modal-sub">Lưu lại bản lịch của cả 16 người hoặc khôi phục về mốc đã lưu trước đó (tự động sao lưu trước khi ghi đè)</div>
+        </div>
+        <button id="btnCloseSnapshotModal" class="icon-btn" aria-label="Đóng">×</button>
+      </div>
+      <div id="snapshotModalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btnOkSnapshotModal" class="btn btn-outline">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./data.js?v=20261228-cloud1"></script>
-  <script src="./app.js?v=20261228-cloud1"></script>
+  <script src="./data.js?v=20261228-snap1"></script>
+  <script src="./app.js?v=20261228-snap1"></script>
 </body>
 </html>

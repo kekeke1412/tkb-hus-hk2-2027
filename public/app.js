@@ -472,29 +472,6 @@
     if (targetView) state.viewMode = targetView;
     saveState();
     renderAll();
-
-    // Cloud Sync Boot: preserve unsynced local edits with 1-click push, or load live Cloud immediately
-    (async () => {
-      const cloudRows = await fetchCloudAll(false);
-      initRealtimeSync();
-      if (!cloudRows) return;
-
-      const alreadyMigrated = localStorage.getItem(CLOUD_SYNCED_FLAG) === '1';
-      if (!alreadyMigrated && hasCustomLocalData()) {
-        const banner = document.getElementById('cloudMigrationBanner');
-        banner?.classList.remove('hidden');
-        document.getElementById('btnPushLocalToCloud')?.addEventListener('click', () => syncAllToCloud());
-        document.getElementById('btnUseCloudData')?.addEventListener('click', () => {
-          localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
-          banner?.classList.add('hidden');
-          applyCloudRows(cloudRows);
-          showToast('Đã tải dữ liệu dùng chung từ Cloud!');
-        });
-      } else {
-        localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
-        applyCloudRows(cloudRows);
-      }
-    })();
   }
 
   function registerClass(classId) {
@@ -1558,6 +1535,130 @@
     document.getElementById('examModal').classList.remove('hidden');
   }
 
+  async function saveCloudSnapshot(label) {
+    if (!sb) {
+      showToast('Chưa kết nối được Cloud để lưu mốc!');
+      return false;
+    }
+    const cleanLabel = (label || '').trim() || `Mốc lưu lúc ${new Date().toLocaleString('vi-VN')}`;
+    const payload = {};
+    for (const m of MEMBERS) {
+      const md = getMemberData(m.id);
+      payload[m.id] = {
+        selected: { ...(md.selected || {}) },
+        exams: Array.isArray(md.exams) ? [...md.exams] : [],
+      };
+    }
+    const { error } = await sb
+      .from('tkb_2x18_snapshots')
+      .insert({ label: cleanLabel, members_data: payload });
+    if (error) {
+      showToast('Lỗi khi lưu mốc lịch lên Cloud!');
+      return false;
+    }
+    return true;
+  }
+
+  async function fetchCloudSnapshots() {
+    if (!sb) return [];
+    const { data, error } = await sb
+      .from('tkb_2x18_snapshots')
+      .select('id, label, members_data, created_at')
+      .order('created_at', { ascending: false })
+      .limit(25);
+    if (error || !Array.isArray(data)) return [];
+    return data;
+  }
+
+  async function applyBulkMembersData(newMembersData, backupLabel) {
+    await saveCloudSnapshot(backupLabel || `Tự động sao lưu trước khôi phục (${new Date().toLocaleTimeString('vi-VN')})`);
+    for (const m of MEMBERS) {
+      const incoming = newMembersData && newMembersData[m.id];
+      state.membersData[m.id] = incoming
+        ? {
+            selected: sanitizeSelected(incoming.selected),
+            exams: Array.isArray(incoming.exams) ? incoming.exams : [],
+          }
+        : makeEmptyMemberData();
+    }
+    saveState();
+    renderAll();
+    await syncAllToCloud();
+  }
+
+  async function renderSnapshotModalList() {
+    const listEl = document.getElementById('snapshotListWrap');
+    if (!listEl) return;
+    listEl.innerHTML = '<div class="snapshot-empty">Đang tải danh sách mốc đã lưu...</div>';
+    const snaps = await fetchCloudSnapshots();
+    if (snaps.length === 0) {
+      listEl.innerHTML = '<div class="snapshot-empty">Chưa có mốc nào được lưu trên Cloud. Hãy bấm "Lưu mốc hiện tại" ở trên để tạo điểm khôi phục!</div>';
+      return;
+    }
+    listEl.innerHTML = snaps.map(s => {
+      const timeStr = new Date(s.created_at).toLocaleString('vi-VN');
+      const countCourses = MEMBERS.reduce((acc, m) => {
+        const md = s.members_data && s.members_data[m.id];
+        return acc + (md && md.selected ? Object.keys(md.selected).length : 0);
+      }, 0);
+      return `
+        <div class="snapshot-item">
+          <div class="snapshot-item-info">
+            <div class="snapshot-item-title">${escapeHtml(s.label)}</div>
+            <div class="snapshot-item-meta">${escapeHtml(timeStr)} · Tổng ${countCourses} lượt môn của 16 người</div>
+          </div>
+          <button class="btn btn-primary btn-sm btn-restore-snap" data-snap-id="${s.id}">Khôi phục mốc này</button>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.btn-restore-snap').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = Number(btn.dataset.snapId);
+        const snap = snaps.find(x => x.id === id);
+        if (!snap) return;
+        btn.disabled = true;
+        btn.textContent = 'Đang khôi phục...';
+        await applyBulkMembersData(snap.members_data, `Tự động lưu trước khi về "${snap.label}"`);
+        showToast(`Đã khôi phục toàn bộ 2X18 về mốc "${snap.label}"!`);
+        await renderSnapshotModalList();
+      });
+    });
+  }
+
+  async function openSnapshotModal() {
+    const body = document.getElementById('snapshotModalBody');
+    body.innerHTML = `
+      <div class="snapshot-save-row">
+        <input id="snapshotLabelInput" type="text" placeholder="Đặt tên mốc (VD: Lịch chuẩn 2X18 tối 28/12)" />
+        <button id="btnSaveSnapshotNow" class="btn btn-primary btn-sm">Lưu mốc hiện tại</button>
+        <button id="btnRestoreDefaultsAll" class="btn btn-outline btn-sm" title="Đặt cả 16 người về 4 môn chung mặc định: PHY2304 7, PHY2206 2, PHY1440 3, PHY1341">Về 4 môn gốc 2X18</button>
+      </div>
+      <div id="snapshotListWrap" class="snapshot-list"></div>
+    `;
+    document.getElementById('snapshotModal').classList.remove('hidden');
+
+    document.getElementById('btnSaveSnapshotNow').addEventListener('click', async () => {
+      const input = document.getElementById('snapshotLabelInput');
+      const ok = await saveCloudSnapshot(input.value);
+      if (ok) {
+        input.value = '';
+        showToast('Đã lưu mốc lịch 2X18 lên Cloud!');
+        await renderSnapshotModalList();
+      }
+    });
+
+    document.getElementById('btnRestoreDefaultsAll').addEventListener('click', async () => {
+      const defaultsMap = {};
+      for (const m of MEMBERS) defaultsMap[m.id] = makeEmptyMemberData();
+      await applyBulkMembersData(defaultsMap, 'Tự động lưu trước khi đưa về 4 môn gốc 2X18');
+      showToast('Đã đưa cả 16 thành viên về 4 môn gốc 2X18!');
+      await renderSnapshotModalList();
+    });
+
+    await renderSnapshotModalList();
+  }
+
   function openInfoModal() {
     document.getElementById('infoModalBody').innerHTML = `
       <h4 style="font-size:13.5px;color:#0f172a">1. Lịch 4 đợt đăng ký học phần HK2 (2026–2027)</h4>
@@ -1736,6 +1837,7 @@
       renderAll();
     });
     document.getElementById('btnRegInfo').addEventListener('click', openInfoModal);
+    document.getElementById('btnSnapshots').addEventListener('click', openSnapshotModal);
     document.getElementById('btnSyncStatus').addEventListener('click', async () => {
       const rows = await fetchCloudAll(true);
       if (rows) applyCloudRows(rows);
@@ -1793,7 +1895,9 @@
     document.getElementById('btnCancelExam').addEventListener('click', () => closeModal('examModal'));
     document.getElementById('btnCloseInfoModal').addEventListener('click', () => closeModal('infoModal'));
     document.getElementById('btnOkInfoModal').addEventListener('click', () => closeModal('infoModal'));
-    ['eventModal', 'examModal', 'infoModal'].forEach(id => {
+    document.getElementById('btnCloseSnapshotModal').addEventListener('click', () => closeModal('snapshotModal'));
+    document.getElementById('btnOkSnapshotModal').addEventListener('click', () => closeModal('snapshotModal'));
+    ['eventModal', 'examModal', 'infoModal', 'snapshotModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', e => {
         if (e.target.id === id) closeModal(id);
       });
@@ -1835,27 +1939,13 @@
 
     renderAll();
 
-    // Cloud Sync Boot: preserve unsynced local edits with 1-click push, or load live Cloud immediately
+    // Cloud Sync Boot: always load live Cloud as source of truth, never overwrite Cloud on boot
     (async () => {
       const cloudRows = await fetchCloudAll(false);
       initRealtimeSync();
       if (!cloudRows) return;
-
-      const alreadyMigrated = localStorage.getItem(CLOUD_SYNCED_FLAG) === '1';
-      if (!alreadyMigrated && hasCustomLocalData()) {
-        const banner = document.getElementById('cloudMigrationBanner');
-        banner?.classList.remove('hidden');
-        document.getElementById('btnPushLocalToCloud')?.addEventListener('click', () => syncAllToCloud());
-        document.getElementById('btnUseCloudData')?.addEventListener('click', () => {
-          localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
-          banner?.classList.add('hidden');
-          applyCloudRows(cloudRows);
-          showToast('Đã tải dữ liệu dùng chung từ Cloud!');
-        });
-      } else {
-        localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
-        applyCloudRows(cloudRows);
-      }
+      localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
+      applyCloudRows(cloudRows);
     })();
   }
 
