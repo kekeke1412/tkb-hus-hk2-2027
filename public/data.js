@@ -1,4 +1,4 @@
-// Auto-generated from verified HUS HK2 2026-2027 TKB + CV 4999/ĐHKHTN-ĐT (TN classes excluded)
+// Auto-generated from verified HUS HK2 2026-2027 TKB + CV 4999/ĐHKHTN-ĐT (TN classes excluded, 2X18 edition)
 window.HUS_DATA = {
   "PERIODS": [
     {
@@ -5269,6 +5269,104 @@ window.HUS_DATA = {
       "dot": "Đợt 4",
       "start": "08:00 · 22/01/2027",
       "end": "08:00 · 25/01/2027"
+    }
+  ],
+  "MEMBERS": [
+    {
+      "id": "m01",
+      "name": "Nguyễn Hồng Anh",
+      "short": "Hồng Anh",
+      "initials": "HA"
+    },
+    {
+      "id": "m02",
+      "name": "Tân Mạnh Duy",
+      "short": "Mạnh Duy",
+      "initials": "MD"
+    },
+    {
+      "id": "m03",
+      "name": "Nguyễn Văn Độ",
+      "short": "Văn Độ",
+      "initials": "VĐ"
+    },
+    {
+      "id": "m04",
+      "name": "Trần Hoàn",
+      "short": "Trần Hoàn",
+      "initials": "TH"
+    },
+    {
+      "id": "m05",
+      "name": "Nguyễn Minh Hoàng",
+      "short": "Minh Hoàng",
+      "initials": "MH"
+    },
+    {
+      "id": "m06",
+      "name": "Phạm Bá Hưng",
+      "short": "Bá Hưng",
+      "initials": "BH"
+    },
+    {
+      "id": "m07",
+      "name": "Phan Quốc Khánh",
+      "short": "Quốc Khánh",
+      "initials": "QK"
+    },
+    {
+      "id": "m08",
+      "name": "Vũ Hoàng Long",
+      "short": "Hoàng Long",
+      "initials": "HL"
+    },
+    {
+      "id": "m09",
+      "name": "Trần Nhất Minh",
+      "short": "Nhất Minh",
+      "initials": "NM"
+    },
+    {
+      "id": "m10",
+      "name": "Nghiêm Viết Nam",
+      "short": "Viết Nam",
+      "initials": "VN"
+    },
+    {
+      "id": "m11",
+      "name": "Nguyễn Văn Nghiệp",
+      "short": "Văn Nghiệp",
+      "initials": "VN"
+    },
+    {
+      "id": "m12",
+      "name": "Lương Minh Ngọc",
+      "short": "Minh Ngọc",
+      "initials": "MN"
+    },
+    {
+      "id": "m13",
+      "name": "Đỗ Lê Duy Nhân",
+      "short": "Duy Nhân",
+      "initials": "DN"
+    },
+    {
+      "id": "m14",
+      "name": "Nguyễn Đức Quốc",
+      "short": "Đức Quốc",
+      "initials": "ĐQ"
+    },
+    {
+      "id": "m15",
+      "name": "Nguyễn Hồng Phúc",
+      "short": "Hồng Phúc",
+      "initials": "HP"
+    },
+    {
+      "id": "m16",
+      "name": "Lê Đức Trọng",
+      "short": "Đức Trọng",
+      "initials": "ĐT"
     }
   ]
 };

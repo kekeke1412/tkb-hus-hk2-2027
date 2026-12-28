@@ -1,7 +1,8 @@
 (() => {
-  const { PERIODS, WEEKS, COURSES, REG_WINDOWS } = window.HUS_DATA;
+  const { PERIODS, WEEKS, COURSES, REG_WINDOWS, MEMBERS } = window.HUS_DATA;
 
-  const STORAGE_KEY = 'hus_tkb_hk2_2026_2027_v1';
+  const STORAGE_KEY_V2 = 'hus_tkb_hk2_2026_2027_2x18_v2';
+  const STORAGE_KEY_V1 = 'hus_tkb_hk2_2026_2027_v1';
   const START_MIN = 420; // 07:00
   const END_MIN = 1110;  // 18:30
   const PX_PER_MIN = 1.2;
@@ -13,58 +14,109 @@
   // Lookup maps
   const courseByCode = {};
   const classById = {};
+  const memberById = {};
   for (const c of COURSES) {
     courseByCode[c.code] = c;
     for (const cl of c.classes) classById[cl.id] = cl;
   }
+  for (const m of MEMBERS) memberById[m.id] = m;
+
+  function makeEmptyMemberData() {
+    return { selected: {}, exams: [] };
+  }
 
   // Application state
   const state = {
-    selected: {},       // { [courseCode]: classId }
-    exams: [],          // [{ id, courseCode, date, startTime, endTime, room, note }]
-    currentWeekIdx: 0,  // 0..21 (default W01: 18/01/2027)
-    viewMode: 'week',   // 'week' | 'semester'
+    activeMemberId: 'm06', // Default to Phạm Bá Hưng (owner)
+    membersData: {},       // { [memberId]: { selected: { [courseCode]: classId }, exams: [] } }
+    currentWeekIdx: 0,     // 0..21 (default W01: 18/01/2027)
+    viewMode: 'week',      // 'week' | 'semester' | 'dashboard'
     filter: 'all',
     search: '',
     hideConflicting: false,
     expandedCourses: new Set(['PHY2304', 'PHY1440']),
     hoverClassId: null,
+    dashFilter: 'all',     // 'all' | 'active' | 'shared'
+    dashSearch: '',
   };
+
+  for (const m of MEMBERS) state.membersData[m.id] = makeEmptyMemberData();
+
+  function getActiveMember() {
+    return memberById[state.activeMemberId] || MEMBERS[0];
+  }
+
+  function getMemberData(memberId = state.activeMemberId) {
+    if (!state.membersData[memberId]) state.membersData[memberId] = makeEmptyMemberData();
+    return state.membersData[memberId];
+  }
+
+  function sanitizeSelected(obj) {
+    const out = {};
+    if (obj && typeof obj === 'object') {
+      for (const [code, cid] of Object.entries(obj)) {
+        if (courseByCode[code] && classById[cid]) out[code] = cid;
+      }
+    }
+    return out;
+  }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (saved.selected && typeof saved.selected === 'object') {
-        for (const [code, cid] of Object.entries(saved.selected)) {
-          if (courseByCode[code] && classById[cid]) {
-            state.selected[code] = cid;
+      const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
+      if (rawV2) {
+        const saved = JSON.parse(rawV2);
+        if (saved.activeMemberId && memberById[saved.activeMemberId]) {
+          state.activeMemberId = saved.activeMemberId;
+        }
+        if (saved.membersData && typeof saved.membersData === 'object') {
+          for (const m of MEMBERS) {
+            const md = saved.membersData[m.id];
+            if (md) {
+              state.membersData[m.id] = {
+                selected: sanitizeSelected(md.selected),
+                exams: Array.isArray(md.exams) ? md.exams : [],
+              };
+            }
           }
         }
+        if (typeof saved.currentWeekIdx === 'number' && saved.currentWeekIdx >= 0 && saved.currentWeekIdx < WEEKS.length) {
+          state.currentWeekIdx = saved.currentWeekIdx;
+        }
+        return;
       }
-      if (Array.isArray(saved.exams)) state.exams = saved.exams;
-      if (typeof saved.currentWeekIdx === 'number' && saved.currentWeekIdx >= 0 && saved.currentWeekIdx < WEEKS.length) {
-        state.currentWeekIdx = saved.currentWeekIdx;
+
+      // One-time migration from legacy single-user localStorage v1 into Phạm Bá Hưng (m06)
+      const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
+      if (rawV1) {
+        const saved = JSON.parse(rawV1);
+        state.membersData.m06 = {
+          selected: sanitizeSelected(saved.selected),
+          exams: Array.isArray(saved.exams) ? saved.exams : [],
+        };
+        if (typeof saved.currentWeekIdx === 'number' && saved.currentWeekIdx >= 0 && saved.currentWeekIdx < WEEKS.length) {
+          state.currentWeekIdx = saved.currentWeekIdx;
+        }
+        saveState();
       }
     } catch (_) {}
   }
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        selected: state.selected,
-        exams: state.exams,
+      localStorage.setItem(STORAGE_KEY_V2, JSON.stringify({
+        activeMemberId: state.activeMemberId,
+        membersData: state.membersData,
         currentWeekIdx: state.currentWeekIdx,
       }));
     } catch (_) {}
   }
 
-  // --- CONFLICT DETECTION ENGINE ---
-  // Checks whether `candidateClass` overlaps in day & time with ANY OTHER currently registered course
-  function findConflict(candidateClass) {
-    for (const [selCode, selClassId] of Object.entries(state.selected)) {
-      if (selCode === candidateClass.courseCode) continue; // Same course can switch classes
+  // --- CONFLICT DETECTION ENGINE (per active member) ---
+  function findConflict(candidateClass, memberId = state.activeMemberId) {
+    const selected = getMemberData(memberId).selected;
+    for (const [selCode, selClassId] of Object.entries(selected)) {
+      if (selCode === candidateClass.courseCode) continue;
       const selClass = classById[selClassId];
       if (!selClass) continue;
       for (const sA of candidateClass.sessions) {
@@ -88,6 +140,19 @@
     return null;
   }
 
+  // Count how many 2X18 members registered each classId
+  function getClassMembersMap() {
+    const map = {};
+    for (const m of MEMBERS) {
+      const sel = getMemberData(m.id).selected;
+      for (const cid of Object.values(sel)) {
+        if (!map[cid]) map[cid] = [];
+        map[cid].push(m);
+      }
+    }
+    return map;
+  }
+
   // Helpers
   function formatHours(totalMinutes) {
     const h = Math.floor(totalMinutes / 60);
@@ -104,7 +169,7 @@
   }
 
   function formatDM(isoDate) {
-    const [y, m, d] = isoDate.split('-');
+    const [, m, d] = isoDate.split('-');
     return `${d}/${m}`;
   }
 
@@ -135,20 +200,48 @@
     toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
   }
 
-  // Compute active events for a given week index (0..21)
-  function getWeekEvents(weekIdx) {
+  function getMemberStats(memberId) {
+    const md = getMemberData(memberId);
+    const entries = Object.entries(md.selected);
+    let gpaCredits = 0;
+    let knbtCredits = 0;
+    let totalPeriods = 0;
+    let totalActualMins = 0;
+    for (const [code, cid] of entries) {
+      const c = courseByCode[code];
+      const cl = classById[cid];
+      if (!c || !cl) continue;
+      if (c.isGpa) gpaCredits += cl.stc;
+      else knbtCredits += cl.stc;
+      for (const s of cl.sessions) {
+        totalPeriods += s.periodCount;
+        totalActualMins += (s.endMin - s.startMin);
+      }
+    }
+    return {
+      courseCount: entries.length,
+      gpaCredits,
+      knbtCredits,
+      totalPeriods,
+      totalActualMins,
+    };
+  }
+
+  // Compute active events for a given week index (0..21) for the active member
+  function getWeekEvents(weekIdx, memberId = state.activeMemberId) {
     const week = WEEKS[weekIdx];
+    const md = getMemberData(memberId);
     const events = [];
 
     if (week.phase === 'study' || week.phase === 'buffer') {
-      for (const [code, cid] of Object.entries(state.selected)) {
+      for (const [code, cid] of Object.entries(md.selected)) {
         const course = courseByCode[code];
         const cls = classById[cid];
         if (!course || !cls) continue;
 
         if (code === 'HUS1012') {
-          if (week.knbtStage === 0) continue; // KNBT starts W02 (25/01)
-          if (!cls.knbt.activeStages.includes(week.knbtStage)) continue; // BS only active stage 1
+          if (week.knbtStage === 0) continue;
+          if (!cls.knbt.activeStages.includes(week.knbtStage)) continue;
           const skillName = cls.knbt.skills[week.knbtStage - 1];
           const stageLabel = week.knbtStage === 1 ? '5 tuần đầu' : week.knbtStage === 2 ? '5 tuần giữa' : '5 tuần cuối';
           for (const s of cls.sessions) {
@@ -163,7 +256,6 @@
             });
           }
         } else {
-          // Regular 15-week course: active in study weeks (W01-W02, W05-W17); dimmed in buffer week W18
           for (const s of cls.sessions) {
             events.push({
               kind: 'class',
@@ -179,11 +271,10 @@
       }
     }
 
-    // Add any custom KTHP exams falling in this week
-    for (const ex of state.exams) {
+    for (const ex of md.exams) {
       if (ex.date >= week.startDate && ex.date <= week.endDate) {
         const d = new Date(ex.date + 'T00:00:00Z');
-        const jsDay = d.getUTCDay(); // 0=Sun..6=Sat
+        const jsDay = d.getUTCDay();
         const day = jsDay === 0 ? 8 : jsDay + 1;
         const startMin = Math.max(START_MIN, timeStrToMin(ex.startTime));
         const endMin = Math.min(END_MIN, timeStrToMin(ex.endTime));
@@ -202,6 +293,15 @@
   }
 
   // --- ACTIONS ---
+  function switchMember(memberId, targetView = null) {
+    if (!memberById[memberId]) return;
+    state.activeMemberId = memberId;
+    state.hoverClassId = null;
+    if (targetView) state.viewMode = targetView;
+    saveState();
+    renderAll();
+  }
+
   function registerClass(classId) {
     const cls = classById[classId];
     if (!cls) return;
@@ -210,31 +310,88 @@
       showToast(`Không thể đăng ký: trùng ${conflict.dayLabel} tiết ${conflict.overlapPeriods} với ${conflict.withClass.classCode}`);
       return;
     }
-    const prev = state.selected[cls.courseCode];
-    state.selected[cls.courseCode] = cls.id;
+    const md = getMemberData();
+    const prev = md.selected[cls.courseCode];
+    md.selected[cls.courseCode] = cls.id;
     state.hoverClassId = null;
     saveState();
     renderAll();
+    const me = getActiveMember();
     if (prev && prev !== cls.id) {
-      showToast(`Đã đổi ${cls.courseCode} sang lớp ${cls.classCode}`);
+      showToast(`[${me.short}] Đã đổi ${cls.courseCode} → ${cls.classCode}`);
     } else {
-      showToast(`Đã đăng ký ${cls.classCode} (${courseByCode[cls.courseCode].name})`);
+      showToast(`[${me.short}] Đã đăng ký ${cls.classCode}`);
     }
   }
 
   function unregisterCourse(courseCode) {
-    const cid = state.selected[courseCode];
+    const md = getMemberData();
+    const cid = md.selected[courseCode];
     if (!cid) return;
     const cls = classById[cid];
-    delete state.selected[courseCode];
+    delete md.selected[courseCode];
     state.hoverClassId = null;
     saveState();
     renderAll();
-    showToast(`Đã hủy đăng ký ${cls ? cls.classCode : courseCode}`);
+    showToast(`[${getActiveMember().short}] Đã hủy ${cls ? cls.classCode : courseCode}`);
   }
 
-  // --- RENDER: TOPBAR & SEMESTER STRIP ---
-  function renderTopbarAndStrip() {
+  // --- EXPORT / IMPORT ALL 2X18 DATA (JSON) ---
+  function exportGroupJson() {
+    const exportObj = {
+      group: '2X18',
+      semester: 'HK2 2026-2027',
+      exportedAt: new Date().toISOString(),
+      membersData: state.membersData,
+    };
+    const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'TKB_2X18_HK2_2026_2027.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Đã xuất dữ liệu toàn nhóm 2X18 (.json)');
+  }
+
+  function importGroupJson(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const src = parsed.membersData || parsed;
+        let importedCount = 0;
+        for (const m of MEMBERS) {
+          if (src[m.id] && typeof src[m.id] === 'object') {
+            state.membersData[m.id] = {
+              selected: sanitizeSelected(src[m.id].selected),
+              exams: Array.isArray(src[m.id].exams) ? src[m.id].exams : [],
+            };
+            importedCount++;
+          }
+        }
+        if (importedCount === 0) {
+          showToast('File JSON không đúng định dạng 2X18!');
+          return;
+        }
+        saveState();
+        renderAll();
+        showToast(`Đã nhập dữ liệu cho ${importedCount} thành viên 2X18!`);
+      } catch (_) {
+        showToast('Không đọc được file JSON!');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  // --- RENDER: TOPBAR, MEMBER STRIP & SEMESTER STRIP ---
+  function renderTopbarAndStrips() {
+    const me = getActiveMember();
+    document.getElementById('activeMemberSubtitle').textContent = `HK2 (2026–2027) · Đang xem: ${me.name}`;
+
     const w = WEEKS[state.currentWeekIdx];
     document.getElementById('weekTitle').textContent = `Tuần ${w.weekNo}/22 · ${w.rangeLabel}`;
     const badge = document.getElementById('weekPhaseBadge');
@@ -246,10 +403,31 @@
 
     document.getElementById('tabWeekView').classList.toggle('active', state.viewMode === 'week');
     document.getElementById('tabSemesterView').classList.toggle('active', state.viewMode === 'semester');
+    document.getElementById('tabDashboardView').classList.toggle('active', state.viewMode === 'dashboard');
+
     document.getElementById('weekViewContainer').classList.toggle('hidden', state.viewMode !== 'week');
     document.getElementById('semesterViewContainer').classList.toggle('hidden', state.viewMode !== 'semester');
+    document.getElementById('dashboardViewContainer').classList.toggle('hidden', state.viewMode !== 'dashboard');
 
-    // Build 5-phase 22-week strip matching HUS slide
+    // Member Switcher Bar (16 members)
+    const memberStrip = document.getElementById('memberStrip');
+    memberStrip.innerHTML = MEMBERS.map(m => {
+      const cnt = Object.keys(getMemberData(m.id).selected).length;
+      const isActive = m.id === state.activeMemberId;
+      return `
+        <button class="member-chip ${isActive ? 'active' : ''}" data-member="${m.id}" title="${escHtml(m.name)} (${cnt} môn)">
+          <span class="member-avatar">${escHtml(m.initials)}</span>
+          <span>${escHtml(m.name)}</span>
+          <span class="member-count ${cnt > 0 ? 'has-data' : ''}">${cnt}</span>
+        </button>
+      `;
+    }).join('');
+    memberStrip.querySelectorAll('.member-chip').forEach(btn => {
+      btn.addEventListener('click', () => switchMember(btn.dataset.member));
+    });
+
+    // 22-week semester strip
+    const md = getMemberData();
     const groups = [
       { cls: 'pg-study',  title: 'HK2 · 2 tuần đầu', range: '18/01–31/01', weeks: WEEKS.slice(0, 2) },
       { cls: 'pg-tet',    title: 'Nghỉ Tết',         range: '01/02–14/02', weeks: WEEKS.slice(2, 4) },
@@ -263,7 +441,7 @@
         <div class="phase-group-title"><span>${g.title}</span><span style="opacity:.75;font-weight:500">${g.range}</span></div>
         <div class="phase-chips">
           ${g.weeks.map(wk => {
-            const hasExam = state.exams.some(ex => ex.date >= wk.startDate && ex.date <= wk.endDate);
+            const hasExam = md.exams.some(ex => ex.date >= wk.startDate && ex.date <= wk.endDate);
             const active = wk.index === state.currentWeekIdx ? 'active' : '';
             return `<button class="week-chip wc-${wk.phase} ${active}" data-wk="${wk.index}" title="${wk.phaseLabel} (${wk.rangeLabel})">${wk.shortLabel}${hasExam ? '<span class="exam-dot"></span>' : ''}</button>`;
           }).join('')}
@@ -283,43 +461,28 @@
 
   // --- RENDER: KPIs ---
   function renderKPIs() {
-    const selectedEntries = Object.entries(state.selected);
-    let gpaCredits = 0;
-    let knbtCredits = 0;
-    let totalPeriods = 0;
-    let totalActualMins = 0;
-
-    for (const [code, cid] of selectedEntries) {
-      const course = courseByCode[code];
-      const cls = classById[cid];
-      if (!course || !cls) continue;
-      if (course.isGpa) gpaCredits += cls.stc;
-      else knbtCredits += cls.stc;
-      for (const s of cls.sessions) {
-        totalPeriods += s.periodCount;
-        totalActualMins += (s.endMin - s.startMin);
-      }
-    }
-
-    document.getElementById('kpiCourses').textContent = selectedEntries.length;
-    document.getElementById('kpiGpaCredits').textContent = gpaCredits;
-    document.getElementById('kpiKnbtCredits').textContent = knbtCredits;
+    const st = getMemberStats(state.activeMemberId);
+    document.getElementById('kpiCourses').textContent = st.courseCount;
+    document.getElementById('kpiGpaCredits').textContent = st.gpaCredits;
+    document.getElementById('kpiKnbtCredits').textContent = st.knbtCredits;
     document.getElementById('kpiWeeklyHours').textContent =
-      totalPeriods > 0 ? `${totalPeriods}t (${formatHours(totalActualMins)})` : '0g';
+      st.totalPeriods > 0 ? `${st.totalPeriods}t (${formatHours(st.totalActualMins)})` : '0g';
   }
 
   // --- RENDER: LEFT SIDEBAR COURSES ---
   function renderCourseList() {
     const listEl = document.getElementById('courseList');
     const q = state.search.trim().toLowerCase();
+    const md = getMemberData();
+    const classMembersMap = getClassMembersMap();
 
     const filteredCourses = COURSES.filter(c => {
-      if (state.filter === 'selected' && !state.selected[c.code]) return false;
+      if (state.filter === 'selected' && !md.selected[c.code]) return false;
       if (state.filter === 'major' && c.category !== 'major') return false;
       if (state.filter === 'general' && c.category !== 'general') return false;
       if (state.filter === 'knbt' && c.category !== 'knbt') return false;
       if (state.filter === 'available') {
-        if (state.selected[c.code]) return false;
+        if (md.selected[c.code]) return false;
         const hasFree = c.classes.some(cl => !findConflict(cl));
         if (!hasFree) return false;
       }
@@ -328,6 +491,8 @@
       return c.classes.some(cl => {
         if (cl.classCode.toLowerCase().includes(q) || cl.displayCode.toLowerCase().includes(q) || cl.nganh.toLowerCase().includes(q)) return true;
         if (cl.knbt && cl.knbt.skills.some(sk => sk.toLowerCase().includes(q))) return true;
+        const mates = (classMembersMap[cl.id] || []).map(m => m.name.toLowerCase());
+        if (mates.some(nm => nm.includes(q))) return true;
         return cl.sessions.some(s =>
           s.room.toLowerCase().includes(q) ||
           s.dayLabel.toLowerCase().includes(q) ||
@@ -343,7 +508,7 @@
     }
 
     listEl.innerHTML = filteredCourses.map(c => {
-      const regClassId = state.selected[c.code];
+      const regClassId = md.selected[c.code];
       const regClass = regClassId ? classById[regClassId] : null;
       const expanded = state.expandedCourses.has(c.code) || q.length > 0;
 
@@ -402,6 +567,14 @@
               </div>
             ` : '';
 
+            const otherMates = (classMembersMap[cl.id] || []).filter(m => m.id !== state.activeMemberId);
+            const matesHtml = otherMates.length > 0 ? `
+              <div class="classmate-inline" title="${escHtml(otherMates.map(m => m.name).join(', '))}">
+                <span>👥 ${otherMates.length} bạn 2X18 cùng lớp:</span>
+                <span style="font-weight:500">${escHtml(otherMates.map(m => m.short).join(', '))}</span>
+              </div>
+            ` : '';
+
             const conflictHtml = conflict ? `
               <div class="conflict-banner">
                 <span>⛔</span>
@@ -424,6 +597,7 @@
                 </div>
                 <div class="session-lines">${sessionsHtml}</div>
                 ${knbtHtml}
+                ${matesHtml}
                 ${warnHtml}
                 ${conflictHtml}
               </div>
@@ -459,7 +633,6 @@
       `;
     }).join('');
 
-    // Wire events
     listEl.querySelectorAll('[data-toggle-course]').forEach(hdr => {
       hdr.addEventListener('click', () => {
         const code = hdr.dataset.toggleCourse;
@@ -483,7 +656,6 @@
       });
     });
 
-    // Live ghost preview on calendar when hovering an available class
     listEl.querySelectorAll('.class-item[data-hover-class]').forEach(card => {
       const cid = card.dataset.hoverClass;
       if (!cid) return;
@@ -506,8 +678,9 @@
   function renderWeekView() {
     const w = WEEKS[state.currentWeekIdx];
     const events = getWeekEvents(state.currentWeekIdx);
+    const md = getMemberData();
+    const classMembersMap = getClassMembersMap();
 
-    // Context Banner
     const banner = document.getElementById('weekContextBanner');
     let bannerCls = '';
     let bannerHtml = '';
@@ -518,20 +691,19 @@
         <button class="btn btn-outline btn-sm" id="btnJumpAfterTet">Tới Tuần học 3 (15/02) →</button>`;
     } else if (w.phase === 'buffer') {
       bannerCls = 'banner-buffer';
-      bannerHtml = `<span>📌 <strong>Tuần dự trữ (17/05 – 22/05/2027):</strong> Các môn chính đã xong 15 tuần (hiển thị mờ để dự phòng học bù). Lớp KNBT 3 TC học tuần cuối đến 22/05.</span>
+      bannerHtml = `<span>📌 <strong>Tuần dự trữ (17/05 – 22/05/2027):</strong> Các môn chính đã xong 15 tuần (hiển thị mờ dự phòng học bù). Lớp KNBT 3 TC học tuần cuối đến 22/05.</span>
         <button class="btn btn-outline btn-sm" id="btnJumpExam">Xem 4 tuần Thi KTHP →</button>`;
     } else if (w.phase === 'exam') {
       bannerCls = 'banner-exam';
-      bannerHtml = `<span>📝 <strong>${w.phaseLabel}</strong> (${w.rangeLabel}) — Giai đoạn thi kết thúc học phần HK2 (24/05 – 19/06/2027). Bạn có thể gắn ngày thi từng môn trực tiếp lên lịch.</span>
+      bannerHtml = `<span>📝 <strong>${w.phaseLabel}</strong> (${w.rangeLabel}) — Thi kết thúc học phần HK2 (24/05 – 19/06/2027) · ${escHtml(getActiveMember().name)}.</span>
         <button class="btn btn-primary btn-sm" id="btnOpenAddExam">+ Thêm lịch thi KTHP</button>`;
     } else {
-      // Study week contextual notes (e.g., KNBT stage status)
-      const knbtCid = state.selected.HUS1012;
+      const knbtCid = md.selected.HUS1012;
       if (knbtCid) {
         const knbtCls = classById[knbtCid];
         if (w.weekNo === 1) {
           bannerCls = 'banner-info';
-          bannerHtml = `<span>ℹ️ <strong>Tuần học 1/15:</strong> Học phần Kỹ năng bổ trợ (<strong>${escHtml(knbtCls.classCode)}</strong>) sẽ bắt đầu học từ <strong>Tuần 2 (25/01/2027)</strong> theo Công văn 4999.</span>
+          bannerHtml = `<span>ℹ️ <strong>Tuần học 1/15:</strong> Học phần Kỹ năng bổ trợ (<strong>${escHtml(knbtCls.classCode)}</strong>) bắt đầu từ <strong>Tuần 2 (25/01/2027)</strong> theo Công văn 4999.</span>
             <button class="btn btn-outline btn-sm" id="btnJumpW2">Xem Tuần 2 (25/01) →</button>`;
         } else if (knbtCls.knbt.isBS && w.knbtStage >= 2) {
           bannerCls = 'banner-info';
@@ -556,7 +728,6 @@
       banner.innerHTML = '';
     }
 
-    // Header Row (T2 - CN with exact dates + per-day class hours)
     const headerRow = document.getElementById('calHeaderRow');
     const dayTotals = {};
     for (const d of DAYS_ORDER) dayTotals[d] = { mins: 0, periods: 0, count: 0 };
@@ -593,11 +764,9 @@
       }).join('')}
     `;
 
-    // Main Time Grid Body
     const body = document.getElementById('calGridBody');
     body.style.height = `${GRID_HEIGHT}px`;
 
-    // Time Gutter Labels (exact HUS period start times + period number)
     const gutterLabelsHtml = PERIODS.map(p => {
       const top = (p.startMin - START_MIN) * PX_PER_MIN;
       return `
@@ -612,7 +781,6 @@
       </div>
     `;
 
-    // Horizontal lines & lunch band (12:30 - 13:00 = 750..780)
     const periodLinesHtml = PERIODS.map(p => {
       const top = (p.startMin - START_MIN) * PX_PER_MIN;
       return `<div class="grid-hour-line" style="top:${top}px"></div>`;
@@ -642,6 +810,7 @@
         }
         const s = ev.session;
         const c = ev.course;
+        const matesCount = (classMembersMap[ev.cls.id] || []).length;
         const top = (s.startMin - START_MIN) * PX_PER_MIN;
         const height = Math.max(38, (s.endMin - s.startMin) * PX_PER_MIN - 2);
         return `
@@ -649,7 +818,7 @@
                data-event-class="${escHtml(ev.cls.id)}"
                style="top:${top}px;height:${height}px;background:${c.color.bg};border-left-color:${c.color.border};color:${c.color.text}">
             <div class="ev-top">
-              <span class="ev-code">${escHtml(ev.cls.classCode)}</span>
+              <span class="ev-code">${escHtml(ev.cls.classCode)}${matesCount >= 2 ? ` · 👥${matesCount}` : ''}</span>
               <span class="ev-type">${escHtml(s.type)}</span>
             </div>
             <div class="ev-title">${escHtml(ev.title)}</div>
@@ -734,17 +903,19 @@
   // --- RENDER: FULL SEMESTER ROADMAP VIEW (18/01 -> 20/06) ---
   function renderSemesterView() {
     const container = document.getElementById('semesterRoadmap');
-    const selectedEntries = Object.entries(state.selected);
+    const me = getActiveMember();
+    const md = getMemberData();
+    const selectedEntries = Object.entries(md.selected);
 
     const rowsHtml = selectedEntries.length === 0
-      ? `<tr><td colspan="23" style="padding:28px;color:var(--text-muted)">Chưa đăng ký học phần nào. Hãy chọn môn học ở thanh bên trái để xem lộ trình toàn kỳ nối liền tới kỳ thi KTHP.</td></tr>`
+      ? `<tr><td colspan="23" style="padding:28px;color:var(--text-muted)"><strong>${escHtml(me.name)}</strong> chưa đăng ký học phần nào. Hãy chọn môn học ở thanh bên trái.</td></tr>`
       : selectedEntries.map(([code, cid]) => {
           const course = courseByCode[code];
           const cls = classById[cid];
           const cells = WEEKS.map(wk => {
             if (wk.phase === 'tet') return `<td style="background:#fffbeb;color:#d97706;font-size:10px">Tết</td>`;
             if (wk.phase === 'exam') {
-              const ex = state.exams.find(e => e.courseCode === code && e.date >= wk.startDate && e.date <= wk.endDate);
+              const ex = md.exams.find(e => e.courseCode === code && e.date >= wk.startDate && e.date <= wk.endDate);
               if (ex) {
                 return `<td style="background:#fef2f2"><div class="gantt-bar" style="background:#dc2626" title="Thi ${formatDMY(ex.date)} ${ex.startTime}–${ex.endTime} (${ex.room})">THI</div></td>`;
               }
@@ -777,7 +948,7 @@
     const summaryCardsHtml = selectedEntries.map(([code, cid]) => {
       const c = courseByCode[code];
       const cl = classById[cid];
-      const exList = state.exams.filter(e => e.courseCode === code);
+      const exList = md.exams.filter(e => e.courseCode === code);
       return `
         <div class="reg-summary-item" style="border-left-color:${c.color.border}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
@@ -796,7 +967,7 @@
     container.innerHTML = `
       <div class="roadmap-card">
         <h3>
-          <span>📅 Lộ trình toàn học kỳ II (2026–2027): 18/01/2027 → 20/06/2027 (22 tuần nối liền đến hết Thi KTHP)</span>
+          <span>📅 Lộ trình toàn kỳ II (2026–2027) của ${escHtml(me.name)}: 18/01 → 20/06/2027</span>
           <button class="btn btn-primary btn-sm" id="btnRoadmapAddExam">+ Gắn lịch thi KTHP</button>
         </h3>
         <div class="gantt-wrap">
@@ -817,13 +988,10 @@
             <tbody>${rowsHtml}</tbody>
           </table>
         </div>
-        <div style="margin-top:8px;font-size:11.5px;color:var(--text-muted)">
-          Mẹo: Bấm vào bất kỳ nhãn tuần nào (<code>T1</code>..<code>Thi 4</code>) để nhảy thẳng sang lịch tuần Google Calendar của tuần đó. Riêng <strong>HUS1012</strong> tự động chia đúng 3 đợt 5 tuần (<code>KN1</code>: 25/01–13/03, <code>KN2</code>: 15/03–17/04, <code>KN3</code>: 19/04–22/05).
-        </div>
       </div>
 
       <div class="roadmap-card">
-        <h3>📋 Tổng hợp các lớp đã đăng ký (${selectedEntries.length} học phần)</h3>
+        <h3>📋 Tổng hợp các lớp đã đăng ký — ${escHtml(me.name)} (${selectedEntries.length} học phần)</h3>
         ${selectedEntries.length === 0
           ? `<div style="color:var(--text-muted);font-size:12.5px">Chưa có môn nào được chọn.</div>`
           : `<div class="reg-summary-grid">${summaryCardsHtml}</div>`
@@ -842,14 +1010,253 @@
     container.querySelector('#btnRoadmapAddExam')?.addEventListener('click', openExamModal);
   }
 
+  // --- RENDER: DASHBOARD 2X18 ---
+  function renderDashboardView() {
+    const container = document.getElementById('dashboardContent');
+    const me = getActiveMember();
+    const myClassIds = new Set(Object.values(getMemberData(me.id).selected));
+    const classMembersMap = getClassMembersMap();
+    const q = state.dashSearch.trim().toLowerCase();
+
+    // Global stats across all 16 members
+    let membersWithPlan = 0;
+    let totalEnrollments = 0;
+    let largestClass = null;
+
+    for (const m of MEMBERS) {
+      const cnt = Object.keys(getMemberData(m.id).selected).length;
+      if (cnt > 0) membersWithPlan++;
+      totalEnrollments += cnt;
+    }
+
+    const activeCoursesCount = COURSES.filter(c =>
+      c.classes.some(cl => (classMembersMap[cl.id] || []).length > 0)
+    ).length;
+
+    let sharedClassCount = 0;
+    for (const [cid, list] of Object.entries(classMembersMap)) {
+      if (list.length >= 2) sharedClassCount++;
+      if (!largestClass || list.length > largestClass.count) {
+        largestClass = { cls: classById[cid], count: list.length };
+      }
+    }
+
+    // Course breakdown cards
+    const filteredCourses = COURSES.filter(c => {
+      const classesWithStudents = c.classes.filter(cl => (classMembersMap[cl.id] || []).length > 0);
+      const hasShared = classesWithStudents.some(cl => (classMembersMap[cl.id] || []).length >= 2);
+      if (state.dashFilter === 'active' && classesWithStudents.length === 0) return false;
+      if (state.dashFilter === 'shared' && !hasShared) return false;
+      if (!q) return true;
+      if (c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)) return true;
+      return classesWithStudents.some(cl =>
+        cl.classCode.toLowerCase().includes(q) ||
+        (classMembersMap[cl.id] || []).some(m => m.name.toLowerCase().includes(q))
+      );
+    });
+
+    const courseCardsHtml = filteredCourses.length === 0
+      ? `<div style="padding:24px;text-align:center;color:var(--text-muted);background:#fff;border:1px solid var(--border);border-radius:12px;">Không có môn học / lớp nào khớp bộ lọc hiện tại.</div>`
+      : `<div class="dash-course-grid">${filteredCourses.map(c => {
+          const enrolledUnique = new Set();
+          const activeClasses = [];
+          for (const cl of c.classes) {
+            const ms = classMembersMap[cl.id] || [];
+            if (ms.length > 0) {
+              ms.forEach(m => enrolledUnique.add(m.id));
+              activeClasses.push({ cl, ms });
+            }
+          }
+          activeClasses.sort((a, b) => b.ms.length - a.ms.length);
+
+          const classesHtml = activeClasses.length === 0
+            ? `<div style="font-size:12px;color:var(--text-subtle);font-style:italic">Chưa có thành viên 2X18 nào đăng ký môn này.</div>`
+            : activeClasses
+                .filter(({ cl, ms }) => {
+                  if (state.dashFilter === 'shared' && ms.length < 2) return false;
+                  if (!q) return true;
+                  return c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) ||
+                    cl.classCode.toLowerCase().includes(q) ||
+                    ms.some(m => m.name.toLowerCase().includes(q));
+                })
+                .map(({ cl, ms }) => {
+                  const isShared = ms.length >= 2;
+                  const timeDesc = cl.sessions.map(s => `${s.dayLabel} T${s.tiet} (${s.startTime}–${s.endTime}) · ${s.room}`).join(' | ');
+                  return `
+                    <div class="dash-class-box ${isShared ? 'is-shared' : ''}">
+                      <div class="dash-class-top">
+                        <div>
+                          <div class="dash-class-code">${escHtml(cl.displayCode)}</div>
+                          <div class="dash-class-time">${escHtml(timeDesc)}</div>
+                        </div>
+                        <span class="dash-count-pill ${isShared ? 'is-shared' : ''}">${isShared ? `👥 ${ms.length} bạn cùng lớp` : `1 người`}</span>
+                      </div>
+                      <div class="dash-member-pills">
+                        ${ms.map(m => `<button class="dash-member-pill ${m.id === me.id ? 'is-me' : ''}" data-open-member="${m.id}" title="Xem TKB của ${escHtml(m.name)}">${escHtml(m.name)}</button>`).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('');
+
+          return `
+            <div class="dash-course-card" style="border-top-color:${c.color.solid}">
+              <div class="dash-course-head">
+                <div>
+                  <div class="dash-course-title">${c.code} · ${escHtml(c.name)}</div>
+                  <div class="dash-course-meta">${c.code === 'HUS1012' ? '3 TC / BS 1 TC' : `${c.stc} TC`} · ${escHtml(c.khoi)} · ${activeClasses.length}/${c.classes.length} lớp có SV</div>
+                </div>
+                <span class="dash-student-badge" style="background:${c.color.bg};color:${c.color.text}">${enrolledUnique.size}/16 bạn</span>
+              </div>
+              <div class="dash-class-list">${classesHtml}</div>
+            </div>
+          `;
+        }).join('')}</div>`;
+
+    // 16-member table
+    const memberRowsHtml = MEMBERS
+      .filter(m => !q || m.name.toLowerCase().includes(q) || Object.values(getMemberData(m.id).selected).some(cid => classById[cid]?.classCode.toLowerCase().includes(q) || classById[cid]?.courseCode.toLowerCase().includes(q)))
+      .map((m, idx) => {
+        const md = getMemberData(m.id);
+        const st = getMemberStats(m.id);
+        const selEntries = Object.entries(md.selected);
+        const isMe = m.id === me.id;
+        let sameCount = 0;
+        if (!isMe) {
+          for (const cid of Object.values(md.selected)) {
+            if (myClassIds.has(cid)) sameCount++;
+          }
+        }
+        const chipsHtml = selEntries.length === 0
+          ? `<span style="color:var(--text-subtle);font-style:italic">Chưa chọn môn</span>`
+          : selEntries.map(([code, cid]) => {
+              const c = courseByCode[code];
+              const cl = classById[cid];
+              return `<span class="dash-cls-chip" style="background:${c.color.bg};color:${c.color.text};border:1px solid ${c.color.border}40">${escHtml(cl.classCode)}</span>`;
+            }).join('');
+
+        return `
+          <tr class="${isMe ? 'is-active-member' : ''}">
+            <td style="text-align:center;color:var(--text-muted)">${idx + 1}</td>
+            <td><strong>${escHtml(m.name)}</strong>${isMe ? ` <span class="stc-tag" style="background:#dbeafe;color:#1d4ed8">Đang xem</span>` : ''}</td>
+            <td style="text-align:center;font-weight:700">${st.courseCount}</td>
+            <td style="text-align:center;color:var(--blue);font-weight:700">${st.gpaCredits}</td>
+            <td style="text-align:center;color:var(--green);font-weight:700">${st.knbtCredits}</td>
+            <td style="text-align:center">${st.totalPeriods > 0 ? `${st.totalPeriods}t (${formatHours(st.totalActualMins)})` : '—'}</td>
+            <td style="text-align:center">${isMe ? '—' : `<span class="shared-badge ${sameCount > 0 ? '' : 'none'}">${sameCount > 0 ? `👥 ${sameCount} lớp` : '0'}</span>`}</td>
+            <td>${chipsHtml}</td>
+            <td style="text-align:right;white-space:nowrap"><button class="btn btn-outline btn-sm" data-open-member="${m.id}">Xem TKB</button></td>
+          </tr>
+        `;
+      }).join('');
+
+    container.innerHTML = `
+      <div class="dash-kpi-row">
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-label">Thành viên 2X18</div>
+          <div class="dash-kpi-value">${membersWithPlan}/16</div>
+          <div class="dash-kpi-sub">đã có thời khóa biểu</div>
+        </div>
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-label">Tổng lượt đăng ký</div>
+          <div class="dash-kpi-value" style="color:var(--blue)">${totalEnrollments}</div>
+          <div class="dash-kpi-sub">trên ${activeCoursesCount}/${COURSES.length} môn có người học</div>
+        </div>
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-label">Lớp học chung (≥ 2 bạn)</div>
+          <div class="dash-kpi-value" style="color:var(--green)">${sharedClassCount}</div>
+          <div class="dash-kpi-sub">lớp trùng nhau giữa các TV</div>
+        </div>
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-label">Lớp đông nhất nhóm</div>
+          <div class="dash-kpi-value" style="color:#d97706;font-size:18px">${largestClass ? `${largestClass.cls.classCode} (${largestClass.count})` : '—'}</div>
+          <div class="dash-kpi-sub">${largestClass ? escHtml(courseByCode[largestClass.cls.courseCode].name) : 'Chưa có dữ liệu'}</div>
+        </div>
+      </div>
+
+      <div class="roadmap-card">
+        <h3>
+          <span>📊 Tổng hợp theo môn học & từng lớp (ai học chung · bao nhiêu người)</span>
+        </h3>
+        <div class="dash-toolbar" style="margin-bottom:12px">
+          <div class="dash-toolbar-left">
+            <input id="dashSearchInput" class="dash-search" type="text" placeholder="Tìm tên thành viên, mã môn, lớp..." value="${escHtml(state.dashSearch)}" />
+            <div class="filter-pills">
+              <button class="pill ${state.dashFilter === 'all' ? 'active' : ''}" data-dash-filter="all">Tất cả môn (${COURSES.length})</button>
+              <button class="pill ${state.dashFilter === 'active' ? 'active' : ''}" data-dash-filter="active">Có người học (${activeCoursesCount})</button>
+              <button class="pill ${state.dashFilter === 'shared' ? 'active' : ''}" data-dash-filter="shared">Học chung ≥ 2 người (${sharedClassCount} lớp)</button>
+            </div>
+          </div>
+          <div class="dash-toolbar-right">
+            <button id="btnExportJson" class="btn btn-outline btn-sm" title="Lưu toàn bộ 16 TKB ra file .json">⬇ Xuất JSON 2X18</button>
+            <button id="btnImportJson" class="btn btn-primary btn-sm" title="Khôi phục / chia sẻ toàn bộ 16 TKB từ file .json">⬆ Nhập JSON</button>
+          </div>
+        </div>
+        ${courseCardsHtml}
+      </div>
+
+      <div class="roadmap-card">
+        <h3>
+          <span>👥 Danh sách 16 thành viên 2X18 · So sánh lớp học chung với <strong style="color:var(--blue)">${escHtml(me.name)}</strong></span>
+        </h3>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th style="width:38px;text-align:center">#</th>
+                <th>Thành viên</th>
+                <th style="text-align:center">Số môn</th>
+                <th style="text-align:center">TC GPA</th>
+                <th style="text-align:center">TC KNBT</th>
+                <th style="text-align:center">Giờ / tuần</th>
+                <th style="text-align:center">Chung với ${escHtml(me.short)}</th>
+                <th>Các lớp đã đăng ký</th>
+                <th style="text-align:right">TKB</th>
+              </tr>
+            </thead>
+            <tbody>${memberRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    // Wire Dashboard events
+    const dSearch = container.querySelector('#dashSearchInput');
+    if (dSearch) {
+      dSearch.addEventListener('input', () => {
+        state.dashSearch = dSearch.value;
+        const pos = dSearch.selectionStart;
+        renderDashboardView();
+        const nextInput = container.querySelector('#dashSearchInput');
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(pos, pos);
+        }
+      });
+    }
+    container.querySelectorAll('[data-dash-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.dashFilter = btn.dataset.dashFilter;
+        renderDashboardView();
+      });
+    });
+    container.querySelectorAll('[data-open-member]').forEach(btn => {
+      btn.addEventListener('click', () => switchMember(btn.dataset.openMember, 'week'));
+    });
+    container.querySelector('#btnExportJson')?.addEventListener('click', exportGroupJson);
+    container.querySelector('#btnImportJson')?.addEventListener('click', () => {
+      document.getElementById('importJsonInput').click();
+    });
+  }
+
   // --- MODALS ---
   function openClassDetailModal(classId) {
     const cls = classById[classId];
     if (!cls) return;
     const course = courseByCode[cls.courseCode];
+    const mates = getClassMembersMap()[cls.id] || [];
     document.getElementById('modalColorDot').style.background = course.color.solid;
     document.getElementById('modalTitle').textContent = `${cls.classCode} — ${course.name}`;
-    document.getElementById('modalSub').textContent = `${course.code} · ${cls.stc} tín chỉ · ${course.khoi}`;
+    document.getElementById('modalSub').textContent = `${course.code} · ${cls.stc} tín chỉ · ${getActiveMember().name}`;
 
     const sessionsList = cls.sessions.map(s =>
       `<div>• <strong>${DAY_NAMES[s.day]}</strong> · Tiết ${s.tiet} (<strong>${s.startTime}–${s.endTime}</strong>) · Phòng <strong>${escHtml(s.room)}</strong> · Loại: ${escHtml(s.type)} (STT ${s.stt})</div>`
@@ -870,6 +1277,7 @@
 
     document.getElementById('modalBody').innerHTML = `
       <div class="detail-row"><div class="detail-label">Lịch học / tuần</div><div class="detail-val">${sessionsList}</div></div>
+      <div class="detail-row"><div class="detail-label">2X18 cùng lớp</div><div class="detail-val">${mates.length ? `<strong>${mates.length} người:</strong> ${escHtml(mates.map(m => m.name).join(', '))}` : 'Chỉ mình bạn'}</div></div>
       <div class="detail-row"><div class="detail-label">Khóa / Ngành</div><div class="detail-val">${cls.khoa ? `K${escHtml(cls.khoa)} · ` : ''}${escHtml(cls.nganh)} (${escHtml(cls.ctdt)})</div></div>
       <div class="detail-row"><div class="detail-label">Số chỗ mở</div><div class="detail-val">${escHtml(cls.seats)} · Ngôn ngữ: ${escHtml(cls.lang)}</div></div>
       <div class="detail-row"><div class="detail-label">Giai đoạn học</div><div class="detail-val">${cls.knbt ? (cls.knbt.isBS ? '25/01 – 13/03/2027 (5 tuần, trừ 2 tuần Tết)' : '25/01 – 22/05/2027 (15 tuần, trừ 2 tuần Tết)') : '18/01 – 15/05/2027 (15 tuần học, nghỉ Tết 01/02–14/02)'}</div></div>
@@ -891,12 +1299,13 @@
   }
 
   function openExamDetailModal(examId) {
-    const ex = state.exams.find(e => e.id === examId);
+    const md = getMemberData();
+    const ex = md.exams.find(e => e.id === examId);
     if (!ex) return;
     const course = courseByCode[ex.courseCode];
     document.getElementById('modalColorDot').style.background = '#dc2626';
     document.getElementById('modalTitle').textContent = `Thi KTHP · ${ex.courseCode} (${course ? course.name : ''})`;
-    document.getElementById('modalSub').textContent = `Ngày thi: ${formatDMY(ex.date)}`;
+    document.getElementById('modalSub').textContent = `Ngày thi: ${formatDMY(ex.date)} · ${getActiveMember().name}`;
     document.getElementById('modalBody').innerHTML = `
       <div class="detail-row"><div class="detail-label">Thời gian</div><div class="detail-val">${escHtml(ex.startTime)} – ${escHtml(ex.endTime)}</div></div>
       <div class="detail-row"><div class="detail-label">Phòng thi</div><div class="detail-val">${escHtml(ex.room)}</div></div>
@@ -907,7 +1316,7 @@
       <button class="btn btn-outline" id="btnModalCloseBtn">Đóng</button>
     `;
     document.getElementById('btnDelExam').addEventListener('click', () => {
-      state.exams = state.exams.filter(e => e.id !== examId);
+      md.exams = md.exams.filter(e => e.id !== examId);
       saveState();
       renderAll();
       closeModal('eventModal');
@@ -919,7 +1328,7 @@
 
   function openExamModal() {
     const select = document.getElementById('examCourseSelect');
-    const regCodes = Object.keys(state.selected);
+    const regCodes = Object.keys(getMemberData().selected);
     const list = regCodes.length > 0 ? regCodes.map(c => courseByCode[c]) : COURSES;
     select.innerHTML = list.map(c => `<option value="${c.code}">${c.code} — ${escHtml(c.name)}</option>`).join('');
     document.getElementById('examModal').classList.remove('hidden');
@@ -957,21 +1366,22 @@
     document.getElementById(id).classList.add('hidden');
   }
 
-  // --- EXPORT .ICS FOR REAL GOOGLE CALENDAR ---
+  // --- EXPORT .ICS FOR ACTIVE MEMBER ---
   function exportIcs() {
-    const selectedEntries = Object.entries(state.selected);
-    if (selectedEntries.length === 0 && state.exams.length === 0) {
-      showToast('Hãy đăng ký ít nhất 1 môn học trước khi xuất file .ics!');
+    const me = getActiveMember();
+    const md = getMemberData();
+    if (Object.keys(md.selected).length === 0 && md.exams.length === 0) {
+      showToast(`[${me.short}] Hãy đăng ký ít nhất 1 môn trước khi xuất .ics!`);
       return;
     }
 
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//HUS Calendar HK2 2026-2027//VI',
+      'PRODID:-//HUS Calendar 2X18 HK2 2026-2027//VI',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
-      'X-WR-CALNAME:TKB HUS HK2 (2026-2027)',
+      `X-WR-CALNAME:TKB HUS HK2 - ${me.name}`,
       'X-WR-TIMEZONE:Asia/Ho_Chi_Minh',
     ];
 
@@ -982,19 +1392,19 @@
       const evs = getWeekEvents(wk.index);
       for (const ev of evs) {
         if (ev.kind === 'class' && !ev.dimmed) {
-          const dayOffset = ev.session.day - 2; // 2->0 (Mon) .. 8->6 (Sun)
+          const dayOffset = ev.session.day - 2;
           const dateIso = addDaysIso(wk.startDate, dayOffset);
           lines.push('BEGIN:VEVENT');
-          lines.push(`UID:hus-hk2-2027-${uidCounter++}@local`);
+          lines.push(`UID:hus-hk2-2027-${me.id}-${uidCounter++}@local`);
           lines.push(`DTSTART;TZID=Asia/Ho_Chi_Minh:${fmtDt(dateIso, ev.session.startTime)}`);
           lines.push(`DTEND;TZID=Asia/Ho_Chi_Minh:${fmtDt(dateIso, ev.session.endTime)}`);
           lines.push(`SUMMARY:${ev.cls.classCode} [${ev.session.type}] - ${ev.title}`);
           lines.push(`LOCATION:${ev.session.room} - 334 Nguyễn Trãi`);
-          lines.push(`DESCRIPTION:MHP: ${ev.course.code} (${ev.cls.stc} TC) | Tiết ${ev.session.tiet} | ${wk.phaseLabel}`);
+          lines.push(`DESCRIPTION:SV: ${me.name} | MHP: ${ev.course.code} (${ev.cls.stc} TC) | Tiết ${ev.session.tiet} | ${wk.phaseLabel}`);
           lines.push('END:VEVENT');
         } else if (ev.kind === 'exam') {
           lines.push('BEGIN:VEVENT');
-          lines.push(`UID:hus-hk2-2027-exam-${uidCounter++}@local`);
+          lines.push(`UID:hus-hk2-2027-${me.id}-exam-${uidCounter++}@local`);
           lines.push(`DTSTART;TZID=Asia/Ho_Chi_Minh:${fmtDt(ev.exam.date, ev.exam.startTime)}`);
           lines.push(`DTEND;TZID=Asia/Ho_Chi_Minh:${fmtDt(ev.exam.date, ev.exam.endTime)}`);
           lines.push(`SUMMARY:[THI KTHP] ${ev.exam.courseCode} - ${ev.course ? ev.course.name : ''}`);
@@ -1005,32 +1415,32 @@
       }
     }
 
-    // Add all-day milestone markers for Tết & Thi KTHP
-    lines.push('BEGIN:VEVENT', 'UID:hus-hk2-2027-tet@local', 'DTSTART;VALUE=DATE:20270201', 'DTEND;VALUE=DATE:20270215', 'SUMMARY:Nghỉ Tết Nguyên Đán HUS (2 tuần)', 'END:VEVENT');
-    lines.push('BEGIN:VEVENT', 'UID:hus-hk2-2027-kthp-window@local', 'DTSTART;VALUE=DATE:20270524', 'DTEND;VALUE=DATE:20270620', 'SUMMARY:Giai đoạn Thi KTHP HK2 HUS (4 tuần)', 'END:VEVENT');
+    lines.push('BEGIN:VEVENT', `UID:hus-hk2-2027-${me.id}-tet@local`, 'DTSTART;VALUE=DATE:20270201', 'DTEND;VALUE=DATE:20270215', 'SUMMARY:Nghỉ Tết Nguyên Đán HUS (2 tuần)', 'END:VEVENT');
+    lines.push('BEGIN:VEVENT', `UID:hus-hk2-2027-${me.id}-kthp-window@local`, 'DTSTART;VALUE=DATE:20270524', 'DTEND;VALUE=DATE:20270620', 'SUMMARY:Giai đoạn Thi KTHP HK2 HUS (4 tuần)', 'END:VEVENT');
     lines.push('END:VCALENDAR');
 
+    const slug = me.short.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_');
     const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'TKB_HUS_HK2_2026_2027.ics';
+    a.download = `TKB_2X18_${slug}_HK2_2026_2027.ics`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('Đã xuất file TKB_HUS_HK2_2026_2027.ics (nhập trực tiếp vào Google Calendar)!');
+    showToast(`Đã xuất file .ics cho ${me.name}!`);
   }
 
   function renderAll() {
-    renderTopbarAndStrip();
+    renderTopbarAndStrips();
     renderKPIs();
     renderCourseList();
     if (state.viewMode === 'week') renderWeekView();
-    else renderSemesterView();
+    else if (state.viewMode === 'semester') renderSemesterView();
+    else renderDashboardView();
   }
 
-  // --- INIT LISTENERS ---
   function init() {
     loadState();
 
@@ -1065,15 +1475,27 @@
       state.viewMode = 'semester';
       renderAll();
     });
+    document.getElementById('tabDashboardView').addEventListener('click', () => {
+      state.viewMode = 'dashboard';
+      renderAll();
+    });
     document.getElementById('btnRegInfo').addEventListener('click', openInfoModal);
     document.getElementById('btnExportIcs').addEventListener('click', exportIcs);
     document.getElementById('btnResetAll').addEventListener('click', () => {
-      if (Object.keys(state.selected).length === 0 && state.exams.length === 0) return;
-      state.selected = {};
-      state.exams = [];
+      const me = getActiveMember();
+      const md = getMemberData();
+      if (Object.keys(md.selected).length === 0 && md.exams.length === 0) return;
+      md.selected = {};
+      md.exams = [];
       saveState();
       renderAll();
-      showToast('Đã xóa toàn bộ môn đã chọn');
+      showToast(`Đã xóa toàn bộ môn đã chọn của ${me.name}`);
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (file) importGroupJson(file);
+      e.target.value = '';
     });
 
     const searchInput = document.getElementById('searchInput');
@@ -1104,7 +1526,6 @@
       renderCourseList();
     });
 
-    // Modals close
     document.getElementById('btnCloseEventModal').addEventListener('click', () => closeModal('eventModal'));
     document.getElementById('btnCloseExamModal').addEventListener('click', () => closeModal('examModal'));
     document.getElementById('btnCancelExam').addEventListener('click', () => closeModal('examModal'));
@@ -1116,7 +1537,6 @@
       });
     });
 
-    // Exam form submit
     document.getElementById('examForm').addEventListener('submit', e => {
       e.preventDefault();
       const courseCode = document.getElementById('examCourseSelect').value;
@@ -1131,7 +1551,7 @@
         return;
       }
 
-      state.exams.push({
+      getMemberData().exams.push({
         id: 'ex_' + Date.now(),
         courseCode,
         date,
@@ -1141,14 +1561,13 @@
         note,
       });
 
-      // Jump calendar to the week of that exam
       const wkIdx = WEEKS.findIndex(wk => date >= wk.startDate && date <= wk.endDate);
       if (wkIdx >= 0) state.currentWeekIdx = wkIdx;
 
       saveState();
       closeModal('examModal');
       renderAll();
-      showToast(`Đã thêm lịch thi KTHP ${courseCode} ngày ${formatDMY(date)}`);
+      showToast(`[${getActiveMember().short}] Đã thêm lịch thi KTHP ${courseCode} ngày ${formatDMY(date)}`);
     });
 
     renderAll();

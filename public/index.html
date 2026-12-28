@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HUS Calendar · Đăng ký học phần HK2 (2026–2027)</title>
+  <title>HUS Calendar · 2X18 · Đăng ký học phần HK2 (2026–2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -23,8 +23,8 @@
             <span class="brand-cal-num">27</span>
           </div>
           <div class="brand-text">
-            <div class="brand-title">HUS Calendar <span class="brand-tag">Bỏ lớp TN</span></div>
-            <div class="brand-sub">Đăng ký học phần HK2 (2026–2027) · K70 KHVL</div>
+            <div class="brand-title">HUS Calendar <span class="brand-tag brand-tag-blue">2X18 · 16 SV</span> <span class="brand-tag">Bỏ lớp TN</span></div>
+            <div class="brand-sub" id="activeMemberSubtitle">HK2 (2026–2027) · Đang xếp lịch cho: Nguyễn Hồng Anh</div>
           </div>
         </div>
       </div>
@@ -49,15 +49,22 @@
         <div class="view-segmented" role="tablist" aria-label="Chế độ xem">
           <button id="tabWeekView" class="seg-btn active" role="tab" aria-selected="true">Tuần (T2–CN)</button>
           <button id="tabSemesterView" class="seg-btn" role="tab" aria-selected="false">Toàn kỳ → KTHP</button>
+          <button id="tabDashboardView" class="seg-btn" role="tab" aria-selected="false">Dashboard 2X18</button>
         </div>
         <button id="btnRegInfo" class="btn btn-ghost btn-sm" title="Xem 4 đợt đăng ký & khung giờ tiết">Lịch ĐK</button>
         <button id="btnExportIcs" class="btn btn-primary btn-sm" title="Xuất file .ics nhập vào Google Calendar">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Xuất .ics
         </button>
-        <button id="btnResetAll" class="btn btn-ghost-danger btn-sm" title="Xóa toàn bộ môn đã chọn">Đặt lại</button>
+        <button id="btnResetAll" class="btn btn-ghost-danger btn-sm" title="Xóa toàn bộ môn đã chọn của thành viên đang xem">Đặt lại</button>
       </div>
     </header>
+
+    <!-- 2X18 MEMBER SWITCHER BAR (16 MEMBERS) -->
+    <section class="member-strip" aria-label="Chọn thành viên nhóm 2X18">
+      <div class="member-strip-label">2X18 (16)</div>
+      <div class="member-strip-inner" id="memberStrip"></div>
+    </section>
 
     <!-- 22-WEEK SEMESTER PROGRESS STRIP (18/01/2027 -> 20/06/2027) -->
     <section class="semester-strip" aria-label="Tiến độ học kỳ 2 đến hết thi KTHP">
@@ -126,6 +133,11 @@
         <!-- FULL SEMESTER ROADMAP VIEW (18/01 -> 20/06) -->
         <div id="semesterViewContainer" class="semester-view-container hidden">
           <div id="semesterRoadmap" class="semester-roadmap"></div>
+        </div>
+
+        <!-- 2X18 GROUP DASHBOARD VIEW -->
+        <div id="dashboardViewContainer" class="dashboard-view-container hidden">
+          <div id="dashboardContent" class="dashboard-content"></div>
         </div>
       </main>
     </div>
@@ -214,9 +226,10 @@
     </div>
   </div>
 
+  <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=20261228-v2"></script>
-  <script src="./app.js?v=20261228-v2"></script>
+  <script src="./data.js?v=20261228-2x18"></script>
+  <script src="./app.js?v=20261228-2x18"></script>
 </body>
 </html>
