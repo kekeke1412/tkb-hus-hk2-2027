@@ -55,6 +55,10 @@
           <button id="tabSemesterView" class="seg-btn" role="tab" aria-selected="false">Toàn kỳ → KTHP</button>
           <button id="tabDashboardView" class="seg-btn" role="tab" aria-selected="false">Dashboard 2X18</button>
         </div>
+        <button id="btnSyncStatus" class="sync-pill is-syncing" title="Trạng thái đồng bộ Cloud 2X18 (bấm để tải mới nhất)">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">Đang kết nối...</span>
+        </button>
         <button id="btnRegInfo" class="icon-btn-labeled" title="Xem 4 đợt đăng ký & khung giờ tiết">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           <span>Lịch ĐK</span>
@@ -78,6 +82,15 @@
       </div>
       <div class="member-strip-scroll" id="memberStrip"></div>
     </section>
+
+    <!-- ONE-TIME LOCAL-TO-CLOUD MIGRATION BANNER -->
+    <div id="cloudMigrationBanner" class="cloud-banner hidden">
+      <span>☁️ Phát hiện dữ liệu bạn đã nhập trên trình duyệt này chưa đẩy lên Cloud dùng chung cho cả nhóm 2X18.</span>
+      <div class="cloud-banner-actions">
+        <button id="btnPushLocalToCloud" class="btn btn-primary btn-sm">Đẩy dữ liệu máy này lên Cloud</button>
+        <button id="btnUseCloudData" class="btn btn-outline btn-sm">Bỏ qua, lấy dữ liệu từ Cloud</button>
+      </div>
+    </div>
 
     <!-- MAIN BODY: SIDEBAR + RIGHT PANEL -->
     <div class="workspace">
@@ -243,7 +256,8 @@
   <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=20261228-copy"></script>
-  <script src="./app.js?v=20261228-copy"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./data.js?v=20261228-cloud1"></script>
+  <script src="./app.js?v=20261228-cloud1"></script>
 </body>
 </html>

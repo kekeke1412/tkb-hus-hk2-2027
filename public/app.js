@@ -4,6 +4,11 @@
   const STORAGE_KEY_V3 = 'hus_tkb_hk2_2026_2027_2x18_v3';
   const STORAGE_KEY_V2 = 'hus_tkb_hk2_2026_2027_2x18_v2';
   const STORAGE_KEY_V1 = 'hus_tkb_hk2_2026_2027_v1';
+  const CLOUD_SYNCED_FLAG = 'hus_tkb_2x18_cloud_migrated_v1';
+
+  const SUPABASE_URL = 'https://wkhunkozrvlkbofhwnco.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndraHVua296cnZsa2JvZmh3bmNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NjU2MzksImV4cCI6MjExNDA0MTYzOX0.9fvlh2wLtMS5ZMFl5rjLLSad8pCwbjpozqGRf8L54RM';
+  const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
   const DEFAULT_2X18_SELECTED = {
     PHY2304: 'PHY2304__PHY2304 7__K70_KHVL',
@@ -148,6 +153,135 @@
         currentWeekIdx: state.currentWeekIdx,
       }));
     } catch (_) {}
+  }
+
+  function setSyncStatus(mode, text) {
+    const btn = document.getElementById('btnSyncStatus');
+    const lbl = document.getElementById('syncStatusText');
+    if (!btn || !lbl) return;
+    btn.className = `sync-pill is-${mode}`;
+    lbl.textContent = text;
+  }
+
+  function hasCustomLocalData() {
+    const defEntries = Object.entries(DEFAULT_2X18_SELECTED);
+    for (const m of MEMBERS) {
+      const md = getMemberData(m.id);
+      if (md.exams && md.exams.length > 0) return true;
+      const sel = md.selected || {};
+      const keys = Object.keys(sel);
+      if (keys.length !== defEntries.length) return true;
+      for (const [k, v] of defEntries) {
+        if (sel[k] !== v) return true;
+      }
+    }
+    return false;
+  }
+
+  async function syncMemberToCloud(memberId) {
+    if (!sb) return;
+    const m = memberById[memberId];
+    const md = getMemberData(memberId);
+    if (!m) return;
+    setSyncStatus('syncing', 'Đang lưu...');
+    try {
+      const { error } = await sb
+        .from('tkb_2x18_members')
+        .upsert({
+          member_id: m.id,
+          member_name: m.name,
+          selected: md.selected || {},
+          exams: md.exams || [],
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'member_id' });
+      if (error) throw error;
+      localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
+      setSyncStatus('online', 'Đã đồng bộ Cloud');
+    } catch (_) {
+      setSyncStatus('offline', 'Lỗi đồng bộ');
+      showToast('Chưa lưu được lên Cloud (vẫn đã lưu tạm trên máy).');
+    }
+  }
+
+  async function syncAllToCloud() {
+    if (!sb) return;
+    setSyncStatus('syncing', 'Đang đẩy lên Cloud...');
+    try {
+      const rows = MEMBERS.map(m => {
+        const md = getMemberData(m.id);
+        return {
+          member_id: m.id,
+          member_name: m.name,
+          selected: md.selected || {},
+          exams: md.exams || [],
+          updated_at: new Date().toISOString(),
+        };
+      });
+      const { error } = await sb
+        .from('tkb_2x18_members')
+        .upsert(rows, { onConflict: 'member_id' });
+      if (error) throw error;
+      localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
+      document.getElementById('cloudMigrationBanner')?.classList.add('hidden');
+      setSyncStatus('online', 'Đã đồng bộ Cloud');
+      showToast('Đã cập nhật dữ liệu của bạn lên Cloud cho cả 16 thành viên 2X18!');
+    } catch (_) {
+      setSyncStatus('offline', 'Lỗi đồng bộ');
+      showToast('Không thể đẩy dữ liệu lên Cloud — hãy kiểm tra mạng!');
+    }
+  }
+
+  function applyCloudRows(rows) {
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    for (const row of rows) {
+      if (row.member_id && memberById[row.member_id]) {
+        state.membersData[row.member_id] = {
+          selected: sanitizeSelected(row.selected),
+          exams: Array.isArray(row.exams) ? row.exams : [],
+        };
+      }
+    }
+    saveState();
+    renderAll();
+  }
+
+  async function fetchCloudAll(showNotice = false) {
+    if (!sb) {
+      setSyncStatus('offline', 'Chế độ Offline');
+      return null;
+    }
+    setSyncStatus('syncing', 'Đang tải Cloud...');
+    try {
+      const { data, error } = await sb
+        .from('tkb_2x18_members')
+        .select('member_id, member_name, selected, exams, updated_at')
+        .order('member_id');
+      if (error) throw error;
+      setSyncStatus('online', 'Đã đồng bộ Cloud');
+      if (showNotice) showToast('Đã tải dữ liệu mới nhất từ Cloud 2X18');
+      return data;
+    } catch (_) {
+      setSyncStatus('offline', 'Offline (dùng bản máy)');
+      return null;
+    }
+  }
+
+  function initRealtimeSync() {
+    if (!sb) return;
+    sb.channel('tkb-2x18-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'tkb_2x18_members' }, payload => {
+        const row = payload.new;
+        if (row && row.member_id && memberById[row.member_id]) {
+          state.membersData[row.member_id] = {
+            selected: sanitizeSelected(row.selected),
+            exams: Array.isArray(row.exams) ? row.exams : [],
+          };
+          saveState();
+          renderAll();
+          setSyncStatus('online', 'Đã đồng bộ Cloud');
+        }
+      })
+      .subscribe();
   }
 
   // --- CONFLICT DETECTION ENGINE (per active member) ---
@@ -338,6 +472,29 @@
     if (targetView) state.viewMode = targetView;
     saveState();
     renderAll();
+
+    // Cloud Sync Boot: preserve unsynced local edits with 1-click push, or load live Cloud immediately
+    (async () => {
+      const cloudRows = await fetchCloudAll(false);
+      initRealtimeSync();
+      if (!cloudRows) return;
+
+      const alreadyMigrated = localStorage.getItem(CLOUD_SYNCED_FLAG) === '1';
+      if (!alreadyMigrated && hasCustomLocalData()) {
+        const banner = document.getElementById('cloudMigrationBanner');
+        banner?.classList.remove('hidden');
+        document.getElementById('btnPushLocalToCloud')?.addEventListener('click', () => syncAllToCloud());
+        document.getElementById('btnUseCloudData')?.addEventListener('click', () => {
+          localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
+          banner?.classList.add('hidden');
+          applyCloudRows(cloudRows);
+          showToast('Đã tải dữ liệu dùng chung từ Cloud!');
+        });
+      } else {
+        localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
+        applyCloudRows(cloudRows);
+      }
+    })();
   }
 
   function registerClass(classId) {
@@ -354,6 +511,7 @@
     state.hoverClassId = null;
     saveState();
     renderAll();
+    syncMemberToCloud(state.activeMemberId);
     const me = getActiveMember();
     if (prev && prev !== cls.id) {
       showToast(`[${me.short}] Đã đổi ${cls.courseCode} → ${cls.classCode}`);
@@ -371,6 +529,7 @@
     state.hoverClassId = null;
     saveState();
     renderAll();
+    syncMemberToCloud(state.activeMemberId);
     showToast(`[${getActiveMember().short}] Đã hủy ${cls ? cls.classCode : courseCode}`);
   }
 
@@ -417,7 +576,8 @@
         }
         saveState();
         renderAll();
-        showToast(`Đã nhập dữ liệu cho ${importedCount} thành viên 2X18!`);
+        syncAllToCloud();
+        showToast(`Đã nhập & đồng bộ dữ liệu cho ${importedCount} thành viên 2X18!`);
       } catch (_) {
         showToast('Không đọc được file JSON!');
       }
@@ -1382,6 +1542,7 @@
       md.exams = md.exams.filter(e => e.id !== examId);
       saveState();
       renderAll();
+      syncMemberToCloud(state.activeMemberId);
       closeModal('eventModal');
       showToast('Đã xóa lịch thi KTHP');
     });
@@ -1575,6 +1736,10 @@
       renderAll();
     });
     document.getElementById('btnRegInfo').addEventListener('click', openInfoModal);
+    document.getElementById('btnSyncStatus').addEventListener('click', async () => {
+      const rows = await fetchCloudAll(true);
+      if (rows) applyCloudRows(rows);
+    });
     document.getElementById('btnCopyCodes').addEventListener('click', copyRegisteredCodes);
     document.getElementById('btnExportIcs').addEventListener('click', exportIcs);
     document.getElementById('btnResetAll').addEventListener('click', () => {
@@ -1585,6 +1750,7 @@
       md.exams = [];
       saveState();
       renderAll();
+      syncMemberToCloud(me.id);
       showToast(`Đã xóa toàn bộ môn đã chọn của ${me.name}`);
     });
 
@@ -1663,10 +1829,34 @@
       saveState();
       closeModal('examModal');
       renderAll();
+      syncMemberToCloud(state.activeMemberId);
       showToast(`[${getActiveMember().short}] Đã thêm lịch thi KTHP ${courseCode} ngày ${formatDMY(date)}`);
     });
 
     renderAll();
+
+    // Cloud Sync Boot: preserve unsynced local edits with 1-click push, or load live Cloud immediately
+    (async () => {
+      const cloudRows = await fetchCloudAll(false);
+      initRealtimeSync();
+      if (!cloudRows) return;
+
+      const alreadyMigrated = localStorage.getItem(CLOUD_SYNCED_FLAG) === '1';
+      if (!alreadyMigrated && hasCustomLocalData()) {
+        const banner = document.getElementById('cloudMigrationBanner');
+        banner?.classList.remove('hidden');
+        document.getElementById('btnPushLocalToCloud')?.addEventListener('click', () => syncAllToCloud());
+        document.getElementById('btnUseCloudData')?.addEventListener('click', () => {
+          localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
+          banner?.classList.add('hidden');
+          applyCloudRows(cloudRows);
+          showToast('Đã tải dữ liệu dùng chung từ Cloud!');
+        });
+      } else {
+        localStorage.setItem(CLOUD_SYNCED_FLAG, '1');
+        applyCloudRows(cloudRows);
+      }
+    })();
   }
 
   document.addEventListener('DOMContentLoaded', init);
