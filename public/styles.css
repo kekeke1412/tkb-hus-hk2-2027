@@ -1215,3 +1215,18 @@ html, body {
   border: 1px dashed var(--border);
   border-radius: 10px;
 }
+.snapshot-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.btn-danger-outline {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+.btn-danger-outline:hover {
+  background: #fef2f2;
+  border-color: #f87171;
+}

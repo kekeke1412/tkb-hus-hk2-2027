@@ -1579,6 +1579,22 @@
     return data;
   }
 
+  async function deleteCloudSnapshot(id) {
+    if (!sb) {
+      showToast('Chưa kết nối được Cloud để xóa mốc!');
+      return false;
+    }
+    const { error } = await sb
+      .from('tkb_2x18_snapshots')
+      .delete()
+      .eq('id', id);
+    if (error) {
+      showToast('Lỗi khi xóa mốc lịch trên Cloud!');
+      return false;
+    }
+    return true;
+  }
+
   async function applyBulkMembersData(newMembersData, backupLabel) {
     await saveCloudSnapshot(backupLabel || `Tự động sao lưu trước khôi phục (${new Date().toLocaleTimeString('vi-VN')})`);
     for (const m of MEMBERS) {
@@ -1616,7 +1632,10 @@
             <div class="snapshot-item-title">${escapeHtml(s.label)}</div>
             <div class="snapshot-item-meta">${escapeHtml(timeStr)} · Tổng ${countCourses} lượt môn của 16 người</div>
           </div>
-          <button class="btn btn-primary btn-sm btn-restore-snap" data-snap-id="${s.id}">Khôi phục mốc này</button>
+          <div class="snapshot-item-actions">
+            <button class="btn btn-primary btn-sm btn-restore-snap" data-snap-id="${s.id}">Khôi phục mốc này</button>
+            <button class="btn btn-danger-outline btn-sm btn-delete-snap" data-snap-id="${s.id}" title="Xóa mốc này">Xóa</button>
+          </div>
         </div>
       `;
     }).join('');
@@ -1631,6 +1650,24 @@
         await applyBulkMembersData(snap.members_data, `Tự động lưu trước khi về "${snap.label}"`);
         showToast(`Đã khôi phục toàn bộ 2X18 về mốc "${snap.label}"!`);
         await renderSnapshotModalList();
+      });
+    });
+
+    listEl.querySelectorAll('.btn-delete-snap').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = Number(btn.dataset.snapId);
+        const snap = snaps.find(x => x.id === id);
+        if (!snap) return;
+        btn.disabled = true;
+        btn.textContent = 'Đang xóa...';
+        const ok = await deleteCloudSnapshot(id);
+        if (ok) {
+          showToast(`Đã xóa mốc "${snap.label}"`);
+          await renderSnapshotModalList();
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Xóa';
+        }
       });
     });
   }
