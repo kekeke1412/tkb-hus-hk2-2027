@@ -1,8 +1,16 @@
 (() => {
   const { PERIODS, WEEKS, COURSES, REG_WINDOWS, MEMBERS } = window.HUS_DATA;
 
+  const STORAGE_KEY_V3 = 'hus_tkb_hk2_2026_2027_2x18_v3';
   const STORAGE_KEY_V2 = 'hus_tkb_hk2_2026_2027_2x18_v2';
   const STORAGE_KEY_V1 = 'hus_tkb_hk2_2026_2027_v1';
+
+  const DEFAULT_2X18_SELECTED = {
+    PHY2304: 'PHY2304__PHY2304 7__K70_KHVL',
+    PHY2206: 'PHY2206__PHY2206 2__K70_KHVL',
+    PHY1440: 'PHY1440__PHY1440 3__K70',
+    PHY1341: 'PHY1341__PHY1341__906',
+  };
   const START_MIN = 420; // 07:00
   const END_MIN = 1110;  // 18:30
   const PX_PER_MIN = 1.2;
@@ -38,7 +46,7 @@
   for (const m of MEMBERS) memberById[m.id] = m;
 
   function makeEmptyMemberData() {
-    return { selected: {}, exams: [] };
+    return { selected: { ...DEFAULT_2X18_SELECTED }, exams: [] };
   }
 
   // Application state
@@ -79,9 +87,9 @@
 
   function loadState() {
     try {
-      const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
-      if (rawV2) {
-        const saved = JSON.parse(rawV2);
+      const rawV3 = localStorage.getItem(STORAGE_KEY_V3);
+      if (rawV3) {
+        const saved = JSON.parse(rawV3);
         if (saved.activeMemberId && memberById[saved.activeMemberId]) {
           state.activeMemberId = saved.activeMemberId;
         }
@@ -102,25 +110,39 @@
         return;
       }
 
-      // One-time migration from legacy single-user localStorage v1 into Phạm Bá Hưng (m06)
-      const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
-      if (rawV1) {
-        const saved = JSON.parse(rawV1);
-        state.membersData.m06 = {
-          selected: sanitizeSelected(saved.selected),
-          exams: Array.isArray(saved.exams) ? saved.exams : [],
-        };
+      // Migrate from v2 (or v1) and apply the 4 common 2X18 courses to all 16 members
+      const rawPrev = localStorage.getItem(STORAGE_KEY_V2) || localStorage.getItem(STORAGE_KEY_V1);
+      if (rawPrev) {
+        const saved = JSON.parse(rawPrev);
+        if (saved.activeMemberId && memberById[saved.activeMemberId]) {
+          state.activeMemberId = saved.activeMemberId;
+        }
+        if (saved.membersData && typeof saved.membersData === 'object') {
+          for (const m of MEMBERS) {
+            const md = saved.membersData[m.id];
+            const prevSel = md ? sanitizeSelected(md.selected) : {};
+            state.membersData[m.id] = {
+              selected: { ...prevSel, ...DEFAULT_2X18_SELECTED },
+              exams: md && Array.isArray(md.exams) ? md.exams : [],
+            };
+          }
+        } else if (saved.selected) {
+          state.membersData.m06 = {
+            selected: { ...sanitizeSelected(saved.selected), ...DEFAULT_2X18_SELECTED },
+            exams: Array.isArray(saved.exams) ? saved.exams : [],
+          };
+        }
         if (typeof saved.currentWeekIdx === 'number' && saved.currentWeekIdx >= 0 && saved.currentWeekIdx < WEEKS.length) {
           state.currentWeekIdx = saved.currentWeekIdx;
         }
-        saveState();
       }
+      saveState();
     } catch (_) {}
   }
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY_V2, JSON.stringify({
+      localStorage.setItem(STORAGE_KEY_V3, JSON.stringify({
         activeMemberId: state.activeMemberId,
         membersData: state.membersData,
         currentWeekIdx: state.currentWeekIdx,
