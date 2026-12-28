@@ -1535,6 +1535,15 @@
     document.getElementById('examModal').classList.remove('hidden');
   }
 
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   async function saveCloudSnapshot(label) {
     if (!sb) {
       showToast('Chưa kết nối được Cloud để lưu mốc!');
@@ -1637,9 +1646,15 @@
     `;
     document.getElementById('snapshotModal').classList.remove('hidden');
 
-    document.getElementById('btnSaveSnapshotNow').addEventListener('click', async () => {
+    document.getElementById('btnSaveSnapshotNow').addEventListener('click', async e => {
+      const btn = e.currentTarget;
       const input = document.getElementById('snapshotLabelInput');
+      btn.disabled = true;
+      const prevText = btn.textContent;
+      btn.textContent = 'Đang lưu...';
       const ok = await saveCloudSnapshot(input.value);
+      btn.disabled = false;
+      btn.textContent = prevText;
       if (ok) {
         input.value = '';
         showToast('Đã lưu mốc lịch 2X18 lên Cloud!');
