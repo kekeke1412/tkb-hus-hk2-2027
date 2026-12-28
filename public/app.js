@@ -1632,7 +1632,6 @@
       <div class="snapshot-save-row">
         <input id="snapshotLabelInput" type="text" placeholder="Đặt tên mốc (VD: Lịch chuẩn 2X18 tối 28/12)" />
         <button id="btnSaveSnapshotNow" class="btn btn-primary btn-sm">Lưu mốc hiện tại</button>
-        <button id="btnRestoreDefaultsAll" class="btn btn-outline btn-sm" title="Đặt cả 16 người về 4 môn chung mặc định: PHY2304 7, PHY2206 2, PHY1440 3, PHY1341">Về 4 môn gốc 2X18</button>
       </div>
       <div id="snapshotListWrap" class="snapshot-list"></div>
     `;
@@ -1646,14 +1645,6 @@
         showToast('Đã lưu mốc lịch 2X18 lên Cloud!');
         await renderSnapshotModalList();
       }
-    });
-
-    document.getElementById('btnRestoreDefaultsAll').addEventListener('click', async () => {
-      const defaultsMap = {};
-      for (const m of MEMBERS) defaultsMap[m.id] = makeEmptyMemberData();
-      await applyBulkMembersData(defaultsMap, 'Tự động lưu trước khi đưa về 4 môn gốc 2X18');
-      showToast('Đã đưa cả 16 thành viên về 4 môn gốc 2X18!');
-      await renderSnapshotModalList();
     });
 
     await renderSnapshotModalList();
