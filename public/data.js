@@ -1040,66 +1040,15 @@ window.HUS_DATA = {
       },
       "classes": [
         {
-          "id": "PHY2206__PHY2206 1__K70_KHVL",
-          "courseCode": "PHY2206",
-          "classCode": "PHY2206 1",
-          "displayCode": "PHY2206 1 · K70 KHVL (LT 1,2,3)",
-          "stc": 3,
-          "khoa": "70",
-          "nganh": "KHVL",
-          "ctdt": "KTKT",
-          "seats": "25 TH / 75 LT",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 909,
-              "mlRaw": "PHY2206 1,2,3",
-              "type": "LT",
-              "day": 6,
-              "dayLabel": "T6",
-              "tiet": "1-2",
-              "startP": 1,
-              "endP": 2,
-              "periodCount": 2,
-              "startTime": "07:00",
-              "endTime": "08:45",
-              "startMin": 420,
-              "endMin": 525,
-              "room": "301-T4",
-              "seats": "75",
-              "note": ""
-            },
-            {
-              "stt": 908,
-              "mlRaw": "PHY2206 1",
-              "type": "TH",
-              "day": 4,
-              "dayLabel": "T4",
-              "tiet": "3-4",
-              "startP": 3,
-              "endP": 4,
-              "periodCount": 2,
-              "startTime": "08:50",
-              "endTime": "10:40",
-              "startMin": 530,
-              "endMin": 640,
-              "room": "216T1",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
           "id": "PHY2206__PHY2206 2__K70_KHVL",
           "courseCode": "PHY2206",
           "classCode": "PHY2206 2",
-          "displayCode": "PHY2206 2 · K70 KHVL (LT 1,2,3)",
+          "displayCode": "PHY2206 2 · K70 KHVL (LT 2,3,5,6)",
           "stc": 3,
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "25 TH / 75 LT",
+          "seats": "30",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1188,57 +1137,6 @@ window.HUS_DATA = {
               "endMin": 525,
               "room": "102T1",
               "seats": "30",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2206__PHY2206 4__K70_KHVL",
-          "courseCode": "PHY2206",
-          "classCode": "PHY2206 4",
-          "displayCode": "PHY2206 4 · K70 KHVL (LT 4,5,6)",
-          "stc": 3,
-          "khoa": "70",
-          "nganh": "KHVL",
-          "ctdt": "KTKT",
-          "seats": "25 TH / 75 LT",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 913,
-              "mlRaw": "PHY2206 4,5,6",
-              "type": "LT",
-              "day": 6,
-              "dayLabel": "T6",
-              "tiet": "1-2",
-              "startP": 1,
-              "endP": 2,
-              "periodCount": 2,
-              "startTime": "07:00",
-              "endTime": "08:45",
-              "startMin": 420,
-              "endMin": 525,
-              "room": "406-T5",
-              "seats": "75",
-              "note": ""
-            },
-            {
-              "stt": 912,
-              "mlRaw": "PHY2206 4",
-              "type": "TH",
-              "day": 4,
-              "dayLabel": "T4",
-              "tiet": "3-4",
-              "startP": 3,
-              "endP": 4,
-              "periodCount": 2,
-              "startTime": "08:50",
-              "endTime": "10:40",
-              "startMin": 530,
-              "endMin": 640,
-              "room": "216T1",
-              "seats": "25",
               "note": ""
             }
           ]
@@ -1545,421 +1443,6 @@ window.HUS_DATA = {
               "endMin": 525,
               "room": "102T1",
               "seats": "35",
-              "note": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "PHY2309",
-      "name": "Thực hành Vật lý đại cương 3",
-      "stc": 2,
-      "isGpa": true,
-      "khoi": "IV.1 Nhóm ngành (BB)",
-      "category": "major",
-      "isAlreadyHK1": false,
-      "isRedInSource": false,
-      "summaryNote": "Đủ tiên quyết (PHY2308); lưu ý lớp PHY2309 11 (STT 1134) là lớp TN (Tài năng), tránh ĐK nhầm",
-      "color": {
-        "bg": "#E4F7FB",
-        "border": "#007B83",
-        "text": "#00575E",
-        "solid": "#129EAF"
-      },
-      "classes": [
-        {
-          "id": "PHY2309__PHY2309 1__402",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 1",
-          "displayCode": "PHY2309 1 · K69 KHVL",
-          "stc": 2,
-          "khoa": "69",
-          "nganh": "KHVL",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 402,
-              "mlRaw": "PHY2309 1",
-              "type": "TH",
-              "day": 3,
-              "dayLabel": "T3",
-              "tiet": "1-4",
-              "startP": 1,
-              "endP": 4,
-              "periodCount": 4,
-              "startTime": "07:00",
-              "endTime": "10:40",
-              "startMin": 420,
-              "endMin": 640,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 2__403",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 2",
-          "displayCode": "PHY2309 2 · K69 KHVL",
-          "stc": 2,
-          "khoa": "69",
-          "nganh": "KHVL",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 403,
-              "mlRaw": "PHY2309 2",
-              "type": "TH",
-              "day": 3,
-              "dayLabel": "T3",
-              "tiet": "9-12",
-              "startP": 9,
-              "endP": 12,
-              "periodCount": 4,
-              "startTime": "14:50",
-              "endTime": "18:30",
-              "startMin": 890,
-              "endMin": 1110,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 3__404",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 3",
-          "displayCode": "PHY2309 3 · K69 KHVL",
-          "stc": 2,
-          "khoa": "69",
-          "nganh": "KHVL",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 404,
-              "mlRaw": "PHY2309 3",
-              "type": "TH",
-              "day": 5,
-              "dayLabel": "T5",
-              "tiet": "1-4",
-              "startP": 1,
-              "endP": 4,
-              "periodCount": 4,
-              "startTime": "07:00",
-              "endTime": "10:40",
-              "startMin": 420,
-              "endMin": 640,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 4__405",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 4",
-          "displayCode": "PHY2309 4 · K69 KHVL",
-          "stc": 2,
-          "khoa": "69",
-          "nganh": "KHVL",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 405,
-              "mlRaw": "PHY2309 4",
-              "type": "TH",
-              "day": 7,
-              "dayLabel": "T7",
-              "tiet": "2-5",
-              "startP": 2,
-              "endP": 5,
-              "periodCount": 4,
-              "startTime": "07:55",
-              "endTime": "11:35",
-              "startMin": 475,
-              "endMin": 695,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 5__655",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 5",
-          "displayCode": "PHY2309 5 · K70 CNKTHN",
-          "stc": 2,
-          "khoa": "70",
-          "nganh": "CNKTHN",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 655,
-              "mlRaw": "PHY2309 5",
-              "type": "TH",
-              "day": 2,
-              "dayLabel": "T2",
-              "tiet": "7-10",
-              "startP": 7,
-              "endP": 10,
-              "periodCount": 4,
-              "startTime": "13:00",
-              "endTime": "16:40",
-              "startMin": 780,
-              "endMin": 1000,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 6__656",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 6",
-          "displayCode": "PHY2309 6 · K70 CNKTHN",
-          "stc": 2,
-          "khoa": "70",
-          "nganh": "CNKTHN",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 656,
-              "mlRaw": "PHY2309 6",
-              "type": "TH",
-              "day": 6,
-              "dayLabel": "T6",
-              "tiet": "1-4",
-              "startP": 1,
-              "endP": 4,
-              "periodCount": 4,
-              "startTime": "07:00",
-              "endTime": "10:40",
-              "startMin": 420,
-              "endMin": 640,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 7__657",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 7",
-          "displayCode": "PHY2309 7 · K70 CNKTHN",
-          "stc": 2,
-          "khoa": "70",
-          "nganh": "CNKTHN",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 657,
-              "mlRaw": "PHY2309 7",
-              "type": "TH",
-              "day": 7,
-              "dayLabel": "T7",
-              "tiet": "7-10",
-              "startP": 7,
-              "endP": 10,
-              "periodCount": 4,
-              "startTime": "13:00",
-              "endTime": "16:40",
-              "startMin": 780,
-              "endMin": 1000,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 8__1119",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 8",
-          "displayCode": "PHY2309 8 · K70 VLH",
-          "stc": 2,
-          "khoa": "70",
-          "nganh": "VLH",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 1119,
-              "mlRaw": "PHY2309 8",
-              "type": "TH",
-              "day": 4,
-              "dayLabel": "T4",
-              "tiet": "1-4",
-              "startP": 1,
-              "endP": 4,
-              "periodCount": 4,
-              "startTime": "07:00",
-              "endTime": "10:40",
-              "startMin": 420,
-              "endMin": 640,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 9__1120",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 9",
-          "displayCode": "PHY2309 9 · K70 VLH",
-          "stc": 2,
-          "khoa": "70",
-          "nganh": "VLH",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 1120,
-              "mlRaw": "PHY2309 9",
-              "type": "TH",
-              "day": 4,
-              "dayLabel": "T4",
-              "tiet": "7-10",
-              "startP": 7,
-              "endP": 10,
-              "periodCount": 4,
-              "startTime": "13:00",
-              "endTime": "16:40",
-              "startMin": 780,
-              "endMin": 1000,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 10__1117",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 10",
-          "displayCode": "PHY2309 10 · K70 VLH",
-          "stc": 2,
-          "khoa": "70",
-          "nganh": "VLH",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 1117,
-              "mlRaw": "PHY2309 10",
-              "type": "TH",
-              "day": 3,
-              "dayLabel": "T3",
-              "tiet": "5-8",
-              "startP": 5,
-              "endP": 8,
-              "periodCount": 4,
-              "startTime": "10:45",
-              "endTime": "14:45",
-              "startMin": 645,
-              "endMin": 885,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 12__1118",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 12",
-          "displayCode": "PHY2309 12 · K70 VLH",
-          "stc": 2,
-          "khoa": "70",
-          "nganh": "VLH",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 1118,
-              "mlRaw": "PHY2309 12",
-              "type": "TH",
-              "day": 5,
-              "dayLabel": "T5",
-              "tiet": "7-10",
-              "startP": 7,
-              "endP": 10,
-              "periodCount": 4,
-              "startTime": "13:00",
-              "endTime": "16:40",
-              "startMin": 780,
-              "endMin": 1000,
-              "room": "104T3",
-              "seats": "25",
-              "note": ""
-            }
-          ]
-        },
-        {
-          "id": "PHY2309__PHY2309 13__1137",
-          "courseCode": "PHY2309",
-          "classCode": "PHY2309 13",
-          "displayCode": "PHY2309 13 · K70 VLH + CNKTHN",
-          "stc": 2,
-          "khoa": "70",
-          "nganh": "VLH + CNKTHN",
-          "ctdt": "KTKT",
-          "seats": "25",
-          "lang": "Tiếng Việt",
-          "warning": "",
-          "sessions": [
-            {
-              "stt": 1137,
-              "mlRaw": "PHY2309 13",
-              "type": "TH",
-              "day": 2,
-              "dayLabel": "T2",
-              "tiet": "1-4",
-              "startP": 1,
-              "endP": 4,
-              "periodCount": 4,
-              "startTime": "07:00",
-              "endTime": "10:40",
-              "startMin": 420,
-              "endMin": 640,
-              "room": "104T3",
-              "seats": "25",
               "note": ""
             }
           ]
@@ -2332,14 +1815,14 @@ window.HUS_DATA = {
               "type": "TH",
               "day": 7,
               "dayLabel": "T7",
-              "tiet": "2-5",
-              "startP": 2,
-              "endP": 5,
+              "tiet": "1-4",
+              "startP": 1,
+              "endP": 4,
               "periodCount": 4,
-              "startTime": "07:55",
-              "endTime": "11:35",
-              "startMin": 475,
-              "endMin": 695,
+              "startTime": "07:00",
+              "endTime": "10:40",
+              "startMin": 420,
+              "endMin": 640,
               "room": "106T3",
               "seats": "25",
               "note": ""
@@ -2363,16 +1846,16 @@ window.HUS_DATA = {
               "stt": 929,
               "mlRaw": "PHY2308 12",
               "type": "TH",
-              "day": 8,
-              "dayLabel": "CN",
-              "tiet": "2-5",
-              "startP": 2,
-              "endP": 5,
+              "day": 7,
+              "dayLabel": "T7",
+              "tiet": "5-8",
+              "startP": 5,
+              "endP": 8,
               "periodCount": 4,
-              "startTime": "07:55",
-              "endTime": "11:35",
-              "startMin": 475,
-              "endMin": 695,
+              "startTime": "10:45",
+              "endTime": "14:45",
+              "startMin": 645,
+              "endMin": 885,
               "room": "106T3",
               "seats": "25",
               "note": ""
@@ -2398,14 +1881,14 @@ window.HUS_DATA = {
               "type": "TH",
               "day": 7,
               "dayLabel": "T7",
-              "tiet": "7-10",
-              "startP": 7,
-              "endP": 10,
+              "tiet": "9-12",
+              "startP": 9,
+              "endP": 12,
               "periodCount": 4,
-              "startTime": "13:00",
-              "endTime": "16:40",
-              "startMin": 780,
-              "endMin": 1000,
+              "startTime": "14:50",
+              "endTime": "18:30",
+              "startMin": 890,
+              "endMin": 1110,
               "room": "106T3",
               "seats": "25",
               "note": ""
@@ -4495,7 +3978,7 @@ window.HUS_DATA = {
               "endTime": "09:40",
               "startMin": 420,
               "endMin": 580,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp A (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4542,7 +4025,7 @@ window.HUS_DATA = {
               "endTime": "09:40",
               "startMin": 420,
               "endMin": 580,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp A (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4589,7 +4072,7 @@ window.HUS_DATA = {
               "endTime": "12:30",
               "startMin": 590,
               "endMin": 750,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp B (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4636,7 +4119,7 @@ window.HUS_DATA = {
               "endTime": "12:30",
               "startMin": 590,
               "endMin": 750,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp B (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4683,7 +4166,7 @@ window.HUS_DATA = {
               "endTime": "09:40",
               "startMin": 420,
               "endMin": 580,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp C (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4730,7 +4213,7 @@ window.HUS_DATA = {
               "endTime": "09:40",
               "startMin": 420,
               "endMin": 580,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp C (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4777,7 +4260,7 @@ window.HUS_DATA = {
               "endTime": "12:30",
               "startMin": 590,
               "endMin": 750,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp D (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4824,7 +4307,7 @@ window.HUS_DATA = {
               "endTime": "12:30",
               "startMin": 590,
               "endMin": 750,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp D (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4871,7 +4354,7 @@ window.HUS_DATA = {
               "endTime": "09:40",
               "startMin": 420,
               "endMin": 580,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp E (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4918,7 +4401,7 @@ window.HUS_DATA = {
               "endTime": "15:40",
               "startMin": 780,
               "endMin": 940,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp E (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -4965,7 +4448,7 @@ window.HUS_DATA = {
               "endTime": "12:30",
               "startMin": 590,
               "endMin": 750,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp F (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -5012,7 +4495,7 @@ window.HUS_DATA = {
               "endTime": "15:40",
               "startMin": 780,
               "endMin": 940,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp F (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -5059,7 +4542,7 @@ window.HUS_DATA = {
               "endTime": "15:40",
               "startMin": 780,
               "endMin": 940,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp G (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -5106,7 +4589,7 @@ window.HUS_DATA = {
               "endTime": "15:40",
               "startMin": 780,
               "endMin": 940,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp G (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -5153,7 +4636,7 @@ window.HUS_DATA = {
               "endTime": "15:40",
               "startMin": 780,
               "endMin": 940,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp H (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -5200,7 +4683,7 @@ window.HUS_DATA = {
               "endTime": "18:30",
               "startMin": 950,
               "endMin": 1110,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp I (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -5247,7 +4730,7 @@ window.HUS_DATA = {
               "endTime": "18:30",
               "startMin": 950,
               "endMin": 1110,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "Tổ hợp K (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
@@ -5292,7 +4775,7 @@ window.HUS_DATA = {
               "endTime": "18:30",
               "startMin": 950,
               "endMin": 1110,
-              "room": "102T5",
+              "room": "513T4",
               "seats": "90",
               "note": "ĐÃ SỬA theo CV 4999 (mail 22/12): 1 TC (TKB gốc ghi nhầm 3 TC, 31/14), K67–K70 đã học nhưng trượt 1 KN; học 5 tuần đầu (25/01–13/03); <70 SV xét hủy lớp"
             }
