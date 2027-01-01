@@ -1230,3 +1230,34 @@ html, body {
   background: #fef2f2;
   border-color: #f87171;
 }
+
+/* ===== SEAT AVAILABILITY BADGES ===== */
+.seat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.seat-badge.is-ok {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+.seat-badge.is-low {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+.seat-badge.is-full {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+.class-item.is-full:not(.is-selected) {
+  background: #fffbfb;
+  border-color: #fee2e2;
+}

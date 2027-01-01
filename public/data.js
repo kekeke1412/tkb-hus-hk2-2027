@@ -447,7 +447,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "VLH+KHVL",
           "ctdt": "KTKT",
-          "seats": "80",
+          "seats": "1/80 (còn 79)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -487,7 +487,10 @@ window.HUS_DATA = {
               "seats": "80",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 80,
+          "enrolled": 1,
+          "remaining": 79
         },
         {
           "id": "PHY2304__PHY2304 2__K70_CNKTHN",
@@ -498,7 +501,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "CNKTHN",
           "ctdt": "KTKT",
-          "seats": "89",
+          "seats": "0/89 (còn 89)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -538,7 +541,10 @@ window.HUS_DATA = {
               "seats": "89",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 89,
+          "enrolled": 0,
+          "remaining": 89
         },
         {
           "id": "PHY2304__PHY2304 3__K70_KHVL",
@@ -549,7 +555,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "75",
+          "seats": "2/75 (còn 73)",
           "lang": "Tiếng Việt",
           "warning": "TKB gốc ghi cả 2 buổi là BT (thiếu nhãn LT – kiểm tra cổng ĐKMH)",
           "sessions": [
@@ -589,7 +595,10 @@ window.HUS_DATA = {
               "seats": "75",
               "note": "Lỗi TKB gốc: Lớp PHY2304 3 có cả 2 dòng đều ghi BT (thiếu nhãn LT) – kiểm tra lại trên cổng ĐKMH"
             }
-          ]
+          ],
+          "maxSeats": 75,
+          "enrolled": 2,
+          "remaining": 73
         },
         {
           "id": "PHY2304__PHY2304 4__K70_VLH",
@@ -600,7 +609,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "VLH",
           "ctdt": "KTKT",
-          "seats": "80",
+          "seats": "2/80 (còn 78)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -640,7 +649,10 @@ window.HUS_DATA = {
               "seats": "80",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 80,
+          "enrolled": 2,
+          "remaining": 78
         },
         {
           "id": "PHY2304__PHY2304 7__K70_KHVL",
@@ -651,7 +663,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "75",
+          "seats": "1/75 (còn 74)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -691,7 +703,10 @@ window.HUS_DATA = {
               "seats": "75",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 75,
+          "enrolled": 1,
+          "remaining": 74
         }
       ]
     },
@@ -721,7 +736,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "110",
+          "seats": "1/110 (còn 109)",
           "lang": "Tiếng Việt",
           "warning": "TKB gốc lặp 2 dòng STT 906 & 907 (đã gộp 1 lớp duy nhất)",
           "sessions": [
@@ -743,7 +758,10 @@ window.HUS_DATA = {
               "seats": "110",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 110,
+          "enrolled": 1,
+          "remaining": 109
         }
       ]
     },
@@ -773,7 +791,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "50",
+          "seats": "0/50 (còn 50)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -795,7 +813,10 @@ window.HUS_DATA = {
               "seats": "50",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 50,
+          "enrolled": 0,
+          "remaining": 50
         }
       ]
     },
@@ -825,7 +846,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "60 (LT ghép T)",
+          "seats": "0/60 (còn 60)",
           "lang": "Tiếng Việt",
           "warning": "Bôi đỏ trong TKB gốc",
           "sessions": [
@@ -865,7 +886,10 @@ window.HUS_DATA = {
               "seats": "60",
               "note": "Bôi đỏ trong file TKB gốc; dòng LT ghi \"T\" ở cột số chỗ mở (ghép tổng chỗ nhóm BT)"
             }
-          ]
+          ],
+          "maxSeats": 60,
+          "enrolled": 0,
+          "remaining": 60
         },
         {
           "id": "PHY1440__PHY1440 2__K70",
@@ -876,7 +900,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "60 (LT ghép T)",
+          "seats": "0/60 (còn 60)",
           "lang": "Tiếng Việt",
           "warning": "Bôi đỏ trong TKB gốc",
           "sessions": [
@@ -916,7 +940,10 @@ window.HUS_DATA = {
               "seats": "60",
               "note": "Bôi đỏ trong file TKB gốc; dòng LT ghi \"T\" ở cột số chỗ mở (ghép tổng chỗ nhóm BT)"
             }
-          ]
+          ],
+          "maxSeats": 60,
+          "enrolled": 0,
+          "remaining": 60
         },
         {
           "id": "PHY1440__PHY1440 3__K70",
@@ -927,7 +954,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "60 (LT ghép T)",
+          "seats": "0/60 (còn 60)",
           "lang": "Tiếng Việt",
           "warning": "Bôi đỏ trong TKB gốc",
           "sessions": [
@@ -967,7 +994,10 @@ window.HUS_DATA = {
               "seats": "60",
               "note": "Bôi đỏ trong file TKB gốc; dòng LT ghi \"T\" ở cột số chỗ mở (ghép tổng chỗ nhóm BT)"
             }
-          ]
+          ],
+          "maxSeats": 60,
+          "enrolled": 0,
+          "remaining": 60
         },
         {
           "id": "PHY1440__PHY1440 4__K70",
@@ -978,7 +1008,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "60 (LT ghép T)",
+          "seats": "1/60 (còn 59)",
           "lang": "Tiếng Việt",
           "warning": "Bôi đỏ trong TKB gốc",
           "sessions": [
@@ -1018,7 +1048,10 @@ window.HUS_DATA = {
               "seats": "60",
               "note": "Bôi đỏ trong file TKB gốc; dòng LT ghi \"T\" ở cột số chỗ mở (ghép tổng chỗ nhóm BT)"
             }
-          ]
+          ],
+          "maxSeats": 60,
+          "enrolled": 1,
+          "remaining": 59
         }
       ]
     },
@@ -1048,7 +1081,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "30",
+          "seats": "0/30 (còn 30)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1088,7 +1121,10 @@ window.HUS_DATA = {
               "seats": "30",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 30,
+          "enrolled": 0,
+          "remaining": 30
         },
         {
           "id": "PHY2206__PHY2206 3__K70_KHVL",
@@ -1099,7 +1135,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "30",
+          "seats": "0/30 (còn 30)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1139,7 +1175,10 @@ window.HUS_DATA = {
               "seats": "30",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 30,
+          "enrolled": 0,
+          "remaining": 30
         },
         {
           "id": "PHY2206__PHY2206 5__K70_KHVL",
@@ -1150,7 +1189,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "30",
+          "seats": "1/30 (còn 29)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1190,7 +1229,10 @@ window.HUS_DATA = {
               "seats": "30",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 30,
+          "enrolled": 1,
+          "remaining": 29
         },
         {
           "id": "PHY2206__PHY2206 6__K70_KHVL",
@@ -1201,7 +1243,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "30",
+          "seats": "0/30 (còn 30)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1241,7 +1283,10 @@ window.HUS_DATA = {
               "seats": "30",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 30,
+          "enrolled": 0,
+          "remaining": 30
         },
         {
           "id": "PHY2206__PHY2206 1__K69_VLH",
@@ -1252,7 +1297,7 @@ window.HUS_DATA = {
           "khoa": "69",
           "nganh": "VLH",
           "ctdt": "Chuẩn",
-          "seats": "35",
+          "seats": "1/35 (còn 34)",
           "lang": "Tiếng Việt",
           "warning": "Cụm lớp K69 VLH (Chuẩn)",
           "sessions": [
@@ -1292,7 +1337,10 @@ window.HUS_DATA = {
               "seats": "35",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 35,
+          "enrolled": 1,
+          "remaining": 34
         },
         {
           "id": "PHY2206__PHY2206 2__K69_VLH",
@@ -1303,7 +1351,7 @@ window.HUS_DATA = {
           "khoa": "69",
           "nganh": "VLH",
           "ctdt": "Chuẩn",
-          "seats": "35",
+          "seats": "0/35 (còn 35)",
           "lang": "Tiếng Việt",
           "warning": "Cụm lớp K69 VLH (Chuẩn)",
           "sessions": [
@@ -1343,7 +1391,10 @@ window.HUS_DATA = {
               "seats": "35",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 35,
+          "enrolled": 0,
+          "remaining": 35
         },
         {
           "id": "PHY2206__PHY2206 3__K69_VLH",
@@ -1354,7 +1405,7 @@ window.HUS_DATA = {
           "khoa": "69",
           "nganh": "VLH",
           "ctdt": "Chuẩn",
-          "seats": "35",
+          "seats": "0/35 (còn 35)",
           "lang": "Tiếng Việt",
           "warning": "Cụm lớp K69 VLH (Chuẩn)",
           "sessions": [
@@ -1394,7 +1445,10 @@ window.HUS_DATA = {
               "seats": "35",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 35,
+          "enrolled": 0,
+          "remaining": 35
         },
         {
           "id": "PHY2206__PHY2206 4__K69_VLH",
@@ -1405,7 +1459,7 @@ window.HUS_DATA = {
           "khoa": "69",
           "nganh": "VLH",
           "ctdt": "Chuẩn",
-          "seats": "35",
+          "seats": "0/35 (còn 35)",
           "lang": "Tiếng Việt",
           "warning": "Cụm lớp K69 VLH (Chuẩn)",
           "sessions": [
@@ -1445,7 +1499,10 @@ window.HUS_DATA = {
               "seats": "35",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 35,
+          "enrolled": 0,
+          "remaining": 35
         }
       ]
     },
@@ -1475,7 +1532,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "25",
+          "seats": "2/25 (còn 23)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1497,7 +1554,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 2,
+          "remaining": 23
         },
         {
           "id": "PHY2308__PHY2308 2__931",
@@ -1508,7 +1568,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1530,7 +1590,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         },
         {
           "id": "PHY2308__PHY2308 3__932",
@@ -1541,7 +1604,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1563,7 +1626,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         },
         {
           "id": "PHY2308__PHY2308 4__933",
@@ -1574,7 +1640,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "25",
+          "seats": "3/25 (còn 22)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1596,7 +1662,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 3,
+          "remaining": 22
         },
         {
           "id": "PHY2308__PHY2308 5__936",
@@ -1607,7 +1676,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KTDTTH",
           "ctdt": "Chuẩn",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1629,7 +1698,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         },
         {
           "id": "PHY2308__PHY2308 6__937",
@@ -1640,7 +1712,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KTDTTH",
           "ctdt": "Chuẩn",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1662,7 +1734,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         },
         {
           "id": "PHY2308__PHY2308 7__938",
@@ -1673,7 +1748,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KTDTTH",
           "ctdt": "Chuẩn",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1695,7 +1770,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         },
         {
           "id": "PHY2308__PHY2308 8__939",
@@ -1706,7 +1784,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KTDTTH",
           "ctdt": "Chuẩn",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1728,7 +1806,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         },
         {
           "id": "PHY2308__PHY2308 9__951",
@@ -1739,7 +1820,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KTDTTH + KHVL",
           "ctdt": "Chuẩn",
-          "seats": "25",
+          "seats": "1/25 (còn 24)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1761,7 +1842,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 1,
+          "remaining": 24
         },
         {
           "id": "PHY2308__PHY2308 10__927",
@@ -1772,7 +1856,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1794,7 +1878,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         },
         {
           "id": "PHY2308__PHY2308 11__928",
@@ -1805,7 +1892,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1827,7 +1914,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         },
         {
           "id": "PHY2308__PHY2308 12__929",
@@ -1838,7 +1928,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1860,7 +1950,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         },
         {
           "id": "PHY2308__PHY2308 13__930",
@@ -1871,7 +1964,7 @@ window.HUS_DATA = {
           "khoa": "70",
           "nganh": "KHVL",
           "ctdt": "KTKT",
-          "seats": "25",
+          "seats": "0/25 (còn 25)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1893,7 +1986,10 @@ window.HUS_DATA = {
               "seats": "25",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 25,
+          "enrolled": 0,
+          "remaining": 25
         }
       ]
     },
@@ -1923,7 +2019,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "37/70 (còn 33)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1945,7 +2041,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 37,
+          "remaining": 33
         },
         {
           "id": "PHI1002__PHI1002 2__1656",
@@ -1956,7 +2055,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "17/70 (còn 53)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -1978,7 +2077,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 17,
+          "remaining": 53
         },
         {
           "id": "PHI1002__PHI1002 3__1657",
@@ -1989,7 +2091,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "19/70 (còn 51)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2011,7 +2113,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 19,
+          "remaining": 51
         },
         {
           "id": "PHI1002__PHI1002 4__1658",
@@ -2022,7 +2127,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "4/70 (còn 66)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2044,7 +2149,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 4,
+          "remaining": 66
         },
         {
           "id": "PHI1002__PHI1002 5__1659",
@@ -2055,7 +2163,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "12/70 (còn 58)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2077,7 +2185,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 12,
+          "remaining": 58
         },
         {
           "id": "PHI1002__PHI1002 6__1660",
@@ -2088,7 +2199,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "33/70 (còn 37)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2110,7 +2221,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 33,
+          "remaining": 37
         },
         {
           "id": "PHI1002__PHI1002 7__1661",
@@ -2121,7 +2235,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "27/70 (còn 43)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2143,7 +2257,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 27,
+          "remaining": 43
         }
       ]
     },
@@ -2173,7 +2290,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "9/70 (còn 61)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2195,7 +2312,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 9,
+          "remaining": 61
         },
         {
           "id": "POL1001__POL1001 2__1681",
@@ -2206,7 +2326,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "16/70 (còn 54)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2228,7 +2348,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 16,
+          "remaining": 54
         },
         {
           "id": "POL1001__POL1001 3__1682",
@@ -2239,7 +2362,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "42/70 (còn 28)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2261,7 +2384,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 42,
+          "remaining": 28
         },
         {
           "id": "POL1001__POL1001 4__1683",
@@ -2272,7 +2398,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "48/70 (còn 22)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2294,7 +2420,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 48,
+          "remaining": 22
         },
         {
           "id": "POL1001__POL1001 5__1684",
@@ -2305,7 +2434,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "54/70 (còn 16)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2327,7 +2456,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 54,
+          "remaining": 16
         },
         {
           "id": "POL1001__POL1001 6__1685",
@@ -2338,7 +2470,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "40/70 (còn 30)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2360,7 +2492,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 40,
+          "remaining": 30
         },
         {
           "id": "POL1001__POL1001 7__1686",
@@ -2371,7 +2506,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "19/70 (còn 51)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2393,7 +2528,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 19,
+          "remaining": 51
         },
         {
           "id": "POL1001__POL1001 8__1687",
@@ -2404,7 +2542,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "15/70 (còn 55)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2426,7 +2564,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 15,
+          "remaining": 55
         },
         {
           "id": "POL1001__POL1001 9__1688",
@@ -2437,7 +2578,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "23/70 (còn 47)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2459,7 +2600,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 23,
+          "remaining": 47
         },
         {
           "id": "POL1001__POL1001 10__1689",
@@ -2470,7 +2614,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "56/70 (còn 14)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2492,7 +2636,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 56,
+          "remaining": 14
         },
         {
           "id": "POL1001__POL1001 11__1690",
@@ -2503,7 +2650,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "19/70 (còn 51)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2525,7 +2672,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 19,
+          "remaining": 51
         },
         {
           "id": "POL1001__POL1001 12__1691",
@@ -2536,7 +2686,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "15/70 (còn 55)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2558,7 +2708,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 15,
+          "remaining": 55
         },
         {
           "id": "POL1001__POL1001 13__1692",
@@ -2569,7 +2722,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "32/70 (còn 38)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2591,7 +2744,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 32,
+          "remaining": 38
         },
         {
           "id": "POL1001__POL1001 14__1693",
@@ -2602,7 +2758,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "5/70 (còn 65)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2624,7 +2780,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 5,
+          "remaining": 65
         },
         {
           "id": "POL1001__POL1001 15__1694",
@@ -2635,7 +2794,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "10/70 (còn 60)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2657,7 +2816,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 10,
+          "remaining": 60
         },
         {
           "id": "POL1001__POL1001 16__1695",
@@ -2668,7 +2830,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "59/70 (còn 11)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2690,7 +2852,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 59,
+          "remaining": 11
         },
         {
           "id": "POL1001__POL1001 17__1696",
@@ -2701,7 +2866,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "22/70 (còn 48)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2723,7 +2888,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 22,
+          "remaining": 48
         },
         {
           "id": "POL1001__POL1001 18__1697",
@@ -2734,7 +2902,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "12/70 (còn 58)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2756,7 +2924,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 12,
+          "remaining": 58
         },
         {
           "id": "POL1001__POL1001 19__1698",
@@ -2767,7 +2938,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "13/70 (còn 57)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2789,7 +2960,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 13,
+          "remaining": 57
         },
         {
           "id": "POL1001__POL1001 20__1699",
@@ -2800,7 +2974,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "61/70 (còn 9)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2822,7 +2996,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 61,
+          "remaining": 9
         }
       ]
     },
@@ -2852,7 +3029,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "70/70 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2874,7 +3051,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 70,
+          "remaining": 0
         },
         {
           "id": "PEC1008__PEC1008 2__1636",
@@ -2885,7 +3065,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "70/70 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2907,7 +3087,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 70,
+          "remaining": 0
         },
         {
           "id": "PEC1008__PEC1008 3__1637",
@@ -2918,7 +3101,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "12/70 (còn 58)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2940,7 +3123,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 12,
+          "remaining": 58
         },
         {
           "id": "PEC1008__PEC1008 4__1638",
@@ -2951,7 +3137,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "46/70 (còn 24)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -2973,7 +3159,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 46,
+          "remaining": 24
         },
         {
           "id": "PEC1008__PEC1008 5__1639",
@@ -2984,7 +3173,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "70/70 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3006,7 +3195,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 70,
+          "remaining": 0
         },
         {
           "id": "PEC1008__PEC1008 6__1640",
@@ -3017,7 +3209,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "70/70 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3039,7 +3231,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 70,
+          "remaining": 0
         },
         {
           "id": "PEC1008__PEC1008 7__1641",
@@ -3050,7 +3245,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "57/70 (còn 13)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3072,7 +3267,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 57,
+          "remaining": 13
         },
         {
           "id": "PEC1008__PEC1008 8__1642",
@@ -3083,7 +3281,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "44/70 (còn 26)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3105,7 +3303,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 44,
+          "remaining": 26
         },
         {
           "id": "PEC1008__PEC1008 9__1643",
@@ -3116,7 +3317,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "40/70 (còn 30)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3138,7 +3339,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 40,
+          "remaining": 30
         },
         {
           "id": "PEC1008__PEC1008 10__1644",
@@ -3149,7 +3353,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "70/70 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3171,7 +3375,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 70,
+          "remaining": 0
         },
         {
           "id": "PEC1008__PEC1008 11__1645",
@@ -3182,7 +3389,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "51/70 (còn 19)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3204,7 +3411,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 51,
+          "remaining": 19
         },
         {
           "id": "PEC1008__PEC1008 12__1646",
@@ -3215,7 +3425,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "56/70 (còn 14)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3237,7 +3447,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 56,
+          "remaining": 14
         },
         {
           "id": "PEC1008__PEC1008 13__1647",
@@ -3248,7 +3461,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "52/70 (còn 18)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3270,7 +3483,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 52,
+          "remaining": 18
         },
         {
           "id": "PEC1008__PEC1008 14__1648",
@@ -3281,7 +3497,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "69/70 (còn 1)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3303,7 +3519,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 69,
+          "remaining": 1
         },
         {
           "id": "PEC1008__PEC1008 15__1649",
@@ -3314,7 +3533,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "3/70 (còn 67)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3336,7 +3555,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 3,
+          "remaining": 67
         },
         {
           "id": "PEC1008__PEC1008 16__1650",
@@ -3347,7 +3569,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "19/70 (còn 51)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3369,7 +3591,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 19,
+          "remaining": 51
         },
         {
           "id": "PEC1008__PEC1008 17__1651",
@@ -3380,7 +3605,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "67/70 (còn 3)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3402,7 +3627,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 67,
+          "remaining": 3
         },
         {
           "id": "PEC1008__PEC1008 18__1652",
@@ -3413,7 +3641,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "70/70 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3435,7 +3663,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 70,
+          "remaining": 0
         },
         {
           "id": "PEC1008__PEC1008 19__1653",
@@ -3446,7 +3677,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "55/70 (còn 15)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3468,7 +3699,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 55,
+          "remaining": 15
         },
         {
           "id": "PEC1008__PEC1008 20__1654",
@@ -3479,7 +3713,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "70/70 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3501,7 +3735,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 70,
+          "remaining": 0
         }
       ]
     },
@@ -3531,7 +3768,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "22/70 (còn 48)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3553,7 +3790,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 22,
+          "remaining": 48
         },
         {
           "id": "HIS1001__HIS1001 2__1558",
@@ -3564,7 +3804,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "16/70 (còn 54)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3586,7 +3826,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 16,
+          "remaining": 54
         },
         {
           "id": "HIS1001__HIS1001 3__1559",
@@ -3597,7 +3840,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "56/70 (còn 14)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3619,7 +3862,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 56,
+          "remaining": 14
         },
         {
           "id": "HIS1001__HIS1001 4__1560",
@@ -3630,7 +3876,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "16/70 (còn 54)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3652,7 +3898,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 16,
+          "remaining": 54
         },
         {
           "id": "HIS1001__HIS1001 5__1561",
@@ -3663,7 +3912,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "16/70 (còn 54)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3685,7 +3934,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 16,
+          "remaining": 54
         },
         {
           "id": "HIS1001__HIS1001 6__1562",
@@ -3696,7 +3948,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "18/70 (còn 52)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3718,7 +3970,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 18,
+          "remaining": 52
         },
         {
           "id": "HIS1001__HIS1001 7__1563",
@@ -3729,7 +3984,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "9/70 (còn 61)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3751,7 +4006,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 9,
+          "remaining": 61
         },
         {
           "id": "HIS1001__HIS1001 8__1564",
@@ -3762,7 +4020,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "2/70 (còn 68)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3784,7 +4042,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 2,
+          "remaining": 68
         },
         {
           "id": "HIS1001__HIS1001 9__1565",
@@ -3795,7 +4056,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "9/70 (còn 61)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3817,7 +4078,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 9,
+          "remaining": 61
         },
         {
           "id": "HIS1001__HIS1001 10__1566",
@@ -3828,7 +4092,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "32/70 (còn 38)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3850,7 +4114,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 32,
+          "remaining": 38
         },
         {
           "id": "HIS1001__HIS1001 11__1567",
@@ -3861,7 +4128,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "41/70 (còn 29)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3883,7 +4150,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 41,
+          "remaining": 29
         },
         {
           "id": "HIS1001__HIS1001 12__1568",
@@ -3894,7 +4164,7 @@ window.HUS_DATA = {
           "khoa": "",
           "nganh": "Môn chung",
           "ctdt": "Chung",
-          "seats": "70",
+          "seats": "17/70 (còn 53)",
           "lang": "Tiếng Việt",
           "warning": "",
           "sessions": [
@@ -3916,7 +4186,10 @@ window.HUS_DATA = {
               "seats": "70",
               "note": ""
             }
-          ]
+          ],
+          "maxSeats": 70,
+          "enrolled": 17,
+          "remaining": 53
         }
       ]
     },
@@ -3946,7 +4219,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "41/90 (còn 49)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -3982,7 +4255,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp A (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 41,
+          "remaining": 49
         },
         {
           "id": "HUS1012__HUS1012 2A",
@@ -3993,7 +4269,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "52/90 (còn 38)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4029,7 +4305,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp A (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 52,
+          "remaining": 38
         },
         {
           "id": "HUS1012__HUS1012 3B",
@@ -4040,7 +4319,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "35/90 (còn 55)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4076,7 +4355,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp B (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 35,
+          "remaining": 55
         },
         {
           "id": "HUS1012__HUS1012 4B",
@@ -4087,7 +4369,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "90/90 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4123,7 +4405,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp B (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 90,
+          "remaining": 0
         },
         {
           "id": "HUS1012__HUS1012 5C",
@@ -4134,7 +4419,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "77/90 (còn 13)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4170,7 +4455,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp C (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 77,
+          "remaining": 13
         },
         {
           "id": "HUS1012__HUS1012 6C",
@@ -4181,7 +4469,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "48/90 (còn 42)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4217,7 +4505,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp C (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 48,
+          "remaining": 42
         },
         {
           "id": "HUS1012__HUS1012 7D",
@@ -4228,7 +4519,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "90/90 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4264,7 +4555,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp D (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 90,
+          "remaining": 0
         },
         {
           "id": "HUS1012__HUS1012 8D",
@@ -4275,7 +4569,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "59/90 (còn 31)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4311,7 +4605,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp D (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 59,
+          "remaining": 31
         },
         {
           "id": "HUS1012__HUS1012 9E",
@@ -4322,7 +4619,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "76/90 (còn 14)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4358,7 +4655,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp E (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 76,
+          "remaining": 14
         },
         {
           "id": "HUS1012__HUS1012 10E",
@@ -4369,7 +4669,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "90/90 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4405,7 +4705,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp E (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 90,
+          "remaining": 0
         },
         {
           "id": "HUS1012__HUS1012 11F",
@@ -4416,7 +4719,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "90/90 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4452,7 +4755,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp F (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 90,
+          "remaining": 0
         },
         {
           "id": "HUS1012__HUS1012 12F",
@@ -4463,7 +4769,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "90/90 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4499,7 +4805,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp F (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 90,
+          "remaining": 0
         },
         {
           "id": "HUS1012__HUS1012 13G",
@@ -4510,7 +4819,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "90/90 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4546,7 +4855,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp G (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 90,
+          "remaining": 0
         },
         {
           "id": "HUS1012__HUS1012 14G",
@@ -4557,7 +4869,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "90/90 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4593,7 +4905,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp G (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 90,
+          "remaining": 0
         },
         {
           "id": "HUS1012__HUS1012 15H",
@@ -4604,7 +4919,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "90/90 (còn 0)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4640,7 +4955,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp H (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 90,
+          "remaining": 0
         },
         {
           "id": "HUS1012__HUS1012 16I",
@@ -4651,7 +4969,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "57/90 (còn 33)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4687,7 +5005,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp I (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 57,
+          "remaining": 33
         },
         {
           "id": "HUS1012__HUS1012 17K",
@@ -4698,7 +5019,7 @@ window.HUS_DATA = {
           "khoa": "71",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "3 KN (15 tuần)",
-          "seats": "90",
+          "seats": "59/90 (còn 31)",
           "lang": "Tiếng Việt",
           "warning": "<70 SV xét hủy lớp",
           "knbt": {
@@ -4734,7 +5055,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "Tổ hợp K (CV 4999): K70 chưa học/chưa đạt 3 KN được ĐK cùng K71; học 15 tuần (3 đợt 5 tuần); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 59,
+          "remaining": 31
         },
         {
           "id": "HUS1012__HUS1012 BS (1TC)",
@@ -4745,7 +5069,7 @@ window.HUS_DATA = {
           "khoa": "67+68+69+70",
           "nganh": "Toàn trường (334 Nguyễn Trãi)",
           "ctdt": "Bổ sung (1 KN)",
-          "seats": "90",
+          "seats": "9/90 (còn 81)",
           "lang": "Tiếng Việt",
           "warning": "Chỉ dành cho K67–K70 đã học nhưng trượt 1 KN (học 5 tuần đầu 25/01–13/03)",
           "knbt": {
@@ -4779,7 +5103,10 @@ window.HUS_DATA = {
               "seats": "90",
               "note": "ĐÃ SỬA theo CV 4999 (mail 22/12): 1 TC (TKB gốc ghi nhầm 3 TC, 31/14), K67–K70 đã học nhưng trượt 1 KN; học 5 tuần đầu (25/01–13/03); <70 SV xét hủy lớp"
             }
-          ]
+          ],
+          "maxSeats": 90,
+          "enrolled": 9,
+          "remaining": 81
         }
       ]
     }
@@ -4903,5 +5230,6 @@ window.HUS_DATA = {
       "short": "Đức Trọng",
       "initials": "ĐT"
     }
-  ]
+  ],
+  "SEATS_UPDATED_AT": "21:27 · 01/01/2027"
 };

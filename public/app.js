@@ -776,14 +776,23 @@
 
             const warnHtml = cl.warning ? `<div class="warn-inline">⚠ ${escHtml(cl.warning)}</div>` : '';
 
+            const hasSeatStats = typeof cl.maxSeats === 'number' && typeof cl.remaining === 'number';
+            const isFull = hasSeatStats && cl.remaining <= 0;
+            const isLowSeats = hasSeatStats && cl.remaining > 0 && cl.remaining <= 10;
+            const seatBadgeHtml = hasSeatStats
+              ? (isFull
+                  ? `<span class="seat-badge is-full">HẾT CHỖ (${cl.enrolled}/${cl.maxSeats})</span>`
+                  : `<span class="seat-badge ${isLowSeats ? 'is-low' : 'is-ok'}">Còn ${cl.remaining}/${cl.maxSeats} chỗ</span>`)
+              : `<span>Chỗ: ${escHtml(cl.seats)}</span>`;
+
             return `
-              <div class="class-item ${isSel ? 'is-selected' : ''} ${conflict ? 'is-conflict' : ''}"
+              <div class="class-item ${isSel ? 'is-selected' : ''} ${conflict ? 'is-conflict' : ''} ${isFull ? 'is-full' : ''}"
                    data-hover-class="${!conflict && !isSel ? escHtml(cl.id) : ''}"
                    style="${isSel ? `border-color:${c.color.border};background:${c.color.bg}` : ''}">
                 <div class="class-top">
                   <div>
                     <div class="class-code-title">${escHtml(cl.displayCode)}</div>
-                    <div class="class-sub">${cl.khoa ? `K${escHtml(cl.khoa)} · ` : ''}${escHtml(cl.nganh)}${cl.ctdt ? ` (${escHtml(cl.ctdt)})` : ''} · Chỗ: ${escHtml(cl.seats)}</div>
+                    <div class="class-sub">${cl.khoa ? `K${escHtml(cl.khoa)} · ` : ''}${escHtml(cl.nganh)}${cl.ctdt ? ` (${escHtml(cl.ctdt)})` : ''} ${seatBadgeHtml}</div>
                   </div>
                   ${btnHtml}
                 </div>
